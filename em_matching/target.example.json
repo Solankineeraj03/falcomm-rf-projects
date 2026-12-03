@@ -1,0 +1,7 @@
+{
+  "low_ghz": 2.34,
+  "high_ghz": 2.54,
+  "return_loss_db": 18.0,
+  "load_r_ohm": 25.0,
+  "load_x_ohm": 0.0
+}

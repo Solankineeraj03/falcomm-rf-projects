@@ -1,0 +1,45 @@
+# EM-Aware Matching Network Design Assistant
+
+The fixture is a stepped-width microstrip transformer with two nominal 50 Ω launches. The 0.8 mm substrate model uses relative permittivity 3.66 and loss tangent 0.0037 at 2.45 GHz. The FDTD model uses perfect-electric-conductor traces and ground, a dielectric with constant conductivity, and two microstrip measurement planes. KLayout writes the same top-metal geometry and reference-plane locations to GDS. [openEMS microstrip port example](https://docs.openems.de/en/stable/python/openEMS/Tutorials/MSL_NotchFilter.html), [KLayout geometry API](https://www.klayout.org/klayout-pypi/overview/layout/).
+
+## Reproduce
+
+```bash
+uv sync --locked --python 3.12
+docker build -f em_matching/Dockerfile -t falcomm-openems:bookworm .
+uv run python -m em_matching benchmark
+uv run python -m em_matching design --out work/em/design
+uv run python -m em_matching check em_matching/results/recommended.s2p
+```
+
+`design` returns one verified layout within the simulation budget. `benchmark` also runs both fixed-grid policies. Use `--target` with a JSON file like [target.example.json](target.example.json) for the frequency band, minimum return loss, and complex load. The command accepts `--lengths`, `--widths`, `--frequency-grid LOW_GHZ HIGH_GHZ POINTS`, `--budget`, and `--warmup`. Add `--native-python` with an interpreter containing openEMS and CSXCAD to run outside Docker.
+
+```bash
+uv run python -m em_matching solve --length-mm 9 --width-mm 3.15
+uv run python -m em_matching layout --length-mm 9 --width-mm 3.15 work/em/transformer.gds
+uv run python -m em_matching check em_matching/results/recommended.s2p --target em_matching/target.example.json
+```
+
+GDS layers 1/0, 2/0, 10/0, and 20/0 carry the traces, ground, board outline, and port labels respectively. The cached solver outputs include the OpenEMS log, input request, complex Touchstone data, and provenance. The HDF5 output contains every accepted unique geometry and mesh, the common frequency grid, port references, and complex `S[geometry, frequency, destination, source]`.
+
+## Validation and comparison
+
+Each evaluation excites both ports in independent time-domain runs. Before training, the pipeline parses the Touchstone data, requires the complete frequency grid and 50 Ω references, and checks reciprocity with `max |S21 − S12|` and passivity with the maximum singular value of the two-port matrix. The S-parameters are archived directly from the solver. Screening allows a 0.045 singular-value tolerance on the 0.64 mm mesh. Fine validation uses a 0.42 mm mesh and a 0.025 tolerance. The recommended design's maximum singular value was 1.0081 and its maximum reciprocity error was 0.0012. The reader handles two-port Touchstone 1.0 and full-matrix 2.0 in RI, MA, and DB formats. [IBIS Touchstone specification](https://www.ibis.org/touchstone_ver2.0/).
+
+A scikit-learn Gaussian process learns complex S-parameter residuals around a microstrip transmission-line model. The search warms up with four geometry evaluations, ranks candidates using predicted loaded return loss and model uncertainty, then verifies a passing candidate on the finer mesh. It evaluates the worst input return loss across the band with the specified termination attached at port 2.
+
+| Method | openEMS evaluations | Worst return loss across 2.34–2.54 GHz into 25 Ω |
+| --- | ---: | ---: |
+| Exhaustive 5 × 5 fixed grid and fine verification | 26 | 24.68 dB |
+| Same fixed grid with first verified match stopping | 4 | 24.68 dB |
+| Residual surrogate including warm-up and fine verification | 6 | 24.68 dB |
+
+One evaluation is one geometry at one mesh, with two port excitations. The surrogate used 76.9% fewer evaluations than the exhaustive grid. Early stopping was faster on this fixture because the passing design occurred in the first length row. The benchmark logs both comparisons and includes the warm-up and mesh verification in its counts. The selected transformer is 9.00 mm long and 3.15 mm wide.
+
+[Benchmark and per-attempt results](results/benchmark.json), [return-loss plot](results/return_loss.png), [verified GDS](results/recommended.gds), [Touchstone](results/recommended.s2p), and [complex dataset](results/sparameters.h5).
+
+## Nonlinear ACLR and EVM validation
+
+The openEMS results characterize linear passive matching. To verify a PA using this network, connect the verified S-parameter model at consistent reference planes to the active PA in a nonlinear circuit simulator. Use a device model with the memory, bias and thermal behavior relevant to the band and power range. Drive the cascade with the intended modulation, channel bandwidth, power, and peak-to-average ratio.
+
+Measure the in-band and upper and lower adjacent-channel powers with the waveform's prescribed filters and channel offsets. Apply the required ACLR convention and limits. For EVM, demodulate the output against the reference symbols using the specified synchronization, equalization, and normalization procedures. Check both metrics across the planned drive, load, supply, and temperature corners. Repeat on calibrated hardware for sign-off. [Keysight modulated load-pull validation](https://www.keysight.com/us/en/use-cases/validate-modulated-load-pull.html).

@@ -1,0 +1,138 @@
+{
+  "converged_rows": 18000,
+  "dataset_id": "beff37e0dd7a7e75b787d78cb7f4c75c0f38b57f107a645d3aad4d804ac3d3b5",
+  "domain": {
+    "frequency_ghz": [
+      1.8,
+      2.8
+    ],
+    "gamma_max": 0.77,
+    "input_power_dbm": [
+      -14,
+      13
+    ],
+    "reference_ohm": 50.0,
+    "supply_v": [
+      3,
+      5
+    ]
+  },
+  "inputs": [
+    "frequency_ghz",
+    "input_power_dbm",
+    "supply_v",
+    "gamma_real",
+    "gamma_imag"
+  ],
+  "nearest_neighbor_test_mae": {
+    "gain_db": 1.1544004549124636,
+    "output_power_dbm": 1.1544004549124636,
+    "pae_pct": 1.751304146298073
+  },
+  "numerical_thresholds_met": true,
+  "provenance": {
+    "backend": "behavioral-class-ab",
+    "device_model": "generic-single-stage",
+    "reference_plane": "50-ohm input and device output load",
+    "version": 1,
+    "waveform_samples_per_cycle": 128
+  },
+  "resume_targets": {
+    "gain_db_mae": 0.6,
+    "pae_percentage_point_mae": 2.1
+  },
+  "rows": 18000,
+  "schema_version": 1,
+  "split_counts": {
+    "calibration": 1500,
+    "test": 3000,
+    "train": 12000,
+    "validation": 1500
+  },
+  "split_labels": [
+    "train",
+    "validation",
+    "calibration",
+    "test"
+  ],
+  "sweep": {
+    "calibration_sectors": [
+      6
+    ],
+    "frequency_ghz": [
+      1.8,
+      2.0,
+      2.2,
+      2.4,
+      2.6,
+      2.8
+    ],
+    "input_power_dbm": [
+      -14,
+      -11,
+      -8,
+      -5,
+      -2,
+      1,
+      4,
+      7,
+      10,
+      13
+    ],
+    "load_radii": [
+      0.13,
+      0.29,
+      0.45,
+      0.61,
+      0.77
+    ],
+    "phase_count": 12,
+    "supply_v": [
+      3,
+      3.5,
+      4,
+      4.5,
+      5
+    ],
+    "test_sectors": [
+      3,
+      9
+    ],
+    "validation_sectors": [
+      1
+    ]
+  },
+  "targets": [
+    "gain_db",
+    "pae_pct",
+    "output_power_dbm"
+  ],
+  "test_interval_coverage": {
+    "gain_db": 0.971,
+    "output_power_dbm": 0.971,
+    "pae_pct": 0.9683333333333334
+  },
+  "test_mae": {
+    "gain_db": 0.032292442360002095,
+    "output_power_dbm": 0.032292442360002095,
+    "pae_pct": 0.050482765405666374
+  },
+  "test_rmse": {
+    "gain_db": 0.04398572952839446,
+    "output_power_dbm": 0.04398572952839449,
+    "pae_pct": 0.07888338447559155
+  },
+  "training": {
+    "best_epochs": [
+      172,
+      144,
+      189,
+      167
+    ],
+    "epoch_limit": 190,
+    "interval_nominal_coverage": 0.9,
+    "members": 4,
+    "seed": 23,
+    "torch_version": "2.15.0"
+  }
+}

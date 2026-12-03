@@ -1,0 +1,11 @@
+{
+  "executable": "hpeesofsim",
+  "dataset_python": "/path/to/ads/python",
+  "netlist_template": "pa_harmonic_balance.net.template",
+  "ads_version": "set-to-installed-release",
+  "device_model": "set-to-model-and-PDK-revision",
+  "varblock": "set-to-measurement-block",
+  "pout_dbm_column": "Pout_dBm",
+  "pdc_w_column": "Pdc_W",
+  "timeout_seconds": 180
+}

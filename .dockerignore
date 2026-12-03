@@ -1,0 +1,8 @@
+**
+!em_matching/
+em_matching/*
+!em_matching/__init__.py
+!em_matching/geometry.py
+!em_matching/solve_openems.py
+!em_matching/touchstone.py
+!em_matching/Dockerfile
