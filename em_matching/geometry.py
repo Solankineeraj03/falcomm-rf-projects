@@ -13,6 +13,10 @@ FEED_MM = 14.0
 PROBE_SHIFT_MM = 10.0
 BOARD_HALF_WIDTH_MM = 9.0
 Z0_OHM = 50.0
+COPPER_LAYER = (1, 0)
+GROUND_LAYER = (2, 0)
+OUTLINE_LAYER = (10, 0)
+PORT_LAYER = (20, 0)
 
 
 def microstrip(width_mm: float) -> tuple[float, float]:
@@ -63,6 +67,11 @@ class Geometry:
             BOARD_HALF_WIDTH_MM,
         )
 
+    @property
+    def reference_planes_mm(self) -> dict[str, float]:
+        left = -FEED_MM + PROBE_SHIFT_MM
+        return {"P1": left, "P2": self.length_mm - left}
+
 
 def export_gds(geometry: Geometry, path: Path) -> None:
     import klayout.db as db
@@ -70,18 +79,17 @@ def export_gds(geometry: Geometry, path: Path) -> None:
     layout = db.Layout()
     layout.dbu = 0.001  # µm per database unit
     cell = layout.create_cell("MICROSTRIP_TRANSFORMER")
-    top = layout.layer(1, 0)
-    ground = layout.layer(2, 0)
-    outline = layout.layer(10, 0)
-    ports = layout.layer(20, 0)
+    top = layout.layer(*COPPER_LAYER)
+    ground = layout.layer(*GROUND_LAYER)
+    outline = layout.layer(*OUTLINE_LAYER)
+    ports = layout.layer(*PORT_LAYER)
 
     for rectangle in geometry.copper:
         cell.shapes(top).insert(db.DBox(*(value * 1_000 for value in rectangle)))
     board = db.DBox(*(value * 1_000 for value in geometry.board))
     cell.shapes(ground).insert(board)
     cell.shapes(outline).insert(board)
-    left = -FEED_MM + PROBE_SHIFT_MM
-    for label, x_mm in [("P1", left), ("P2", geometry.length_mm - left)]:
+    for label, x_mm in geometry.reference_planes_mm.items():
         cell.shapes(ports).insert(db.DText(label, x_mm * 1_000, 0))
 
     path.parent.mkdir(parents=True, exist_ok=True)

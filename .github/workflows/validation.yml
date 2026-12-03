@@ -18,6 +18,8 @@ jobs:
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
       - run: docker build -f em_matching/Dockerfile -t falcomm-openems:bookworm .
-      - run: uv run --locked pytest -q
+      - run: docker build -f em_matching/Dockerfile.ngspice -t falcomm-ngspice:bookworm .
+      - run: uv run --locked --with gdsfactory==9.51.0 pytest -q
         env:
           FALCOMM_RUN_OPENEMS_TEST: "1"
+          FALCOMM_NGSPICE_DOCKER_IMAGE: "falcomm-ngspice:bookworm"

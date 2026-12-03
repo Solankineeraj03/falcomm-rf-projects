@@ -1,0 +1,16 @@
+Stepped microstrip transformer (lossless quasi-static ngspice baseline)
+* Section length 9 mm, width 3.15 mm
+* Reference planes x=-4 mm and x=13 mm
+Vport1 p1 0 dc 0 ac 1 portnum 1 z0 50
+Vport2 p2 0 dc 0 ac 1 portnum 2 z0 50
+T1 p1 0 left_step 0 z0=50.08952731291667 td=2.253867709529408e-11
+T2 left_step 0 right_step 0 z0=33.7794870939418 td=5.192010697789671e-11
+T3 right_step 0 p2 0 z0=50.08952731291667 td=2.253867709529408e-11
+.control
+set wr_singlescale
+set numdgt=15
+sp lin 71 1800000000 3200000000
+wrdata network.dat s_1_1 s_2_1 s_1_2 s_2_2
+quit
+.endc
+.end

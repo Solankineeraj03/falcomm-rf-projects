@@ -6,3 +6,4 @@ em_matching/*
 !em_matching/solve_openems.py
 !em_matching/touchstone.py
 !em_matching/Dockerfile
+!em_matching/Dockerfile.ngspice
