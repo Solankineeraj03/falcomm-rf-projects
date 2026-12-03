@@ -1,14 +1,18 @@
 """Design, simulate, and export a microstrip matching network."""
 
 import argparse
+import hashlib
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
 
 from .artifacts import archive, plot, save_design
 from .design import DEFAULT_LENGTHS_MM, DEFAULT_WIDTHS_MM, adaptive, compare, grid
+from .eda import compare_layout
 from .geometry import Geometry, export_gds
+from .layout import export_gdsfactory, read_fixture_gds
 from .matching import Target, worst_return_loss
 from .simulation import DEFAULT_FREQUENCY_HZ, DEFAULT_IMAGE, FINAL_MESH_MM, OpenEMS
 from .touchstone import read_touchstone, validate
@@ -25,9 +29,9 @@ def solver_options(parser) -> None:
     parser.add_argument("--frequency-grid", nargs=3, metavar=("LOW_GHZ", "HIGH_GHZ", "POINTS"))
 
 
-def geometry_options(parser) -> None:
-    parser.add_argument("--length-mm", type=float, required=True)
-    parser.add_argument("--width-mm", type=float, required=True)
+def geometry_options(parser, *, required: bool = True) -> None:
+    parser.add_argument("--length-mm", type=float, required=required)
+    parser.add_argument("--width-mm", type=float, required=required)
 
 
 def design_options(parser) -> None:
@@ -58,11 +62,25 @@ def main() -> None:
         "solve", help="Run both openEMS port excitations for a single geometry"
     )
     solver_options(solve)
-    geometry_options(solve)
+    geometry_options(solve, required=False)
+    solve.add_argument("--gds", type=Path, help="Recover dimensions from a validated fixture GDS")
     solve.add_argument("--mesh-mm", type=float, default=FINAL_MESH_MM)
-    layout = commands.add_parser("layout", help="Export a geometry to GDS using KLayout")
+    layout = commands.add_parser("layout", help="Export the GDS fixture with KLayout or GDSFactory")
     geometry_options(layout)
+    layout.add_argument("--backend", choices=("klayout", "gdsfactory"), default="klayout")
     layout.add_argument("gds", type=Path)
+    inspect = commands.add_parser("inspect-layout", help="Validate the GDS fixture and port labels")
+    inspect.add_argument("gds", type=Path)
+    eda = commands.add_parser(
+        "compare-solvers", help="Compare ngspice and openEMS on one fixture GDS"
+    )
+    solver_options(eda)
+    eda.add_argument("gds", type=Path)
+    eda.add_argument("--ngspice", default="ngspice", help="Native ngspice executable")
+    eda.add_argument("--ngspice-image", help="Docker image containing ngspice")
+    eda.add_argument("--mesh-mm", type=float, default=FINAL_MESH_MM)
+    eda.add_argument("--target", type=Path)
+    eda.add_argument("--out", type=Path, default=WORK / "eda")
     check = commands.add_parser("check", help="Read and validate a two-port Touchstone file")
     check.add_argument("touchstone", type=Path)
     check.add_argument("--passivity-tolerance", type=float, default=0.02)
@@ -77,8 +95,22 @@ def main() -> None:
         )
 
     if args.command == "layout":
-        export_gds(Geometry(args.length_mm, args.width_mm), args.gds)
+        exporter = export_gds if args.backend == "klayout" else export_gdsfactory
+        exporter(Geometry(args.length_mm, args.width_mm), args.gds)
         print(args.gds)
+        return
+    if args.command == "inspect-layout":
+        geometry = read_fixture_gds(args.gds)
+        print(
+            json.dumps(
+                {
+                    "geometry_mm": asdict(geometry),
+                    "reference_planes_mm": geometry.reference_planes_mm,
+                    "gds_sha256": hashlib.sha256(args.gds.read_bytes()).hexdigest(),
+                },
+                indent=2,
+            )
+        )
         return
     if args.command == "check":
         network = read_touchstone(args.touchstone)
@@ -100,6 +132,14 @@ def main() -> None:
             parser.error(
                 "--frequency-grid needs two frequencies and an integer point count of at least two"
             )
+    if args.command == "solve":
+        dimensions = (args.length_mm, args.width_mm)
+        if args.gds and all(value is None for value in dimensions):
+            solve_geometry = read_fixture_gds(args.gds)
+        elif not args.gds and all(value is not None for value in dimensions):
+            solve_geometry = Geometry(*dimensions)
+        else:
+            parser.error("solve requires --gds or both --length-mm and --width-mm")
     solver = OpenEMS(
         args.cache,
         frequencies=frequencies,
@@ -109,8 +149,20 @@ def main() -> None:
         timeout=args.timeout,
     )
     if args.command == "solve":
-        solve_result = solver.run(Geometry(args.length_mm, args.width_mm), args.mesh_mm)
+        solve_result = solver.run(solve_geometry, args.mesh_mm)
         print(solve_result.path)
+        return
+    if args.command == "compare-solvers":
+        compare_layout(
+            args.gds,
+            solver,
+            args.mesh_mm,
+            read_target(),
+            args.out,
+            ngspice=args.ngspice,
+            ngspice_image=args.ngspice_image,
+        )
+        print(args.out / "comparison.json")
         return
 
     target = read_target()
