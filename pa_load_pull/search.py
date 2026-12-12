@@ -8,6 +8,23 @@ from .surrogate import Surrogate
 from .sweep import INPUTS, TARGETS, impedance, in_domain
 
 
+def load_points(operating_point, gamma_max: float, pool_power: int = 11) -> np.ndarray:
+    disk = qmc.Sobol(d=2, scramble=True, seed=42).random_base2(m=pool_power)
+    radius = gamma_max * np.sqrt(disk[:, 0])
+    gamma = np.r_[0j, radius * np.exp(2j * np.pi * disk[:, 1])]
+    return np.column_stack((np.tile(operating_point, (len(gamma), 1)), gamma.real, gamma.imag))
+
+
+def constraint_mask(
+    values: np.ndarray, min_output_power_dbm: float | None, min_gain_db: float | None
+) -> np.ndarray:
+    feasible = np.isfinite(values).all(axis=1)
+    for index, minimum in [(0, min_gain_db), (2, min_output_power_dbm)]:
+        if minimum is not None:
+            feasible &= values[:, index] >= minimum
+    return feasible
+
+
 def recommendation(
     model: Surrogate,
     frequency_ghz: float,
@@ -28,15 +45,22 @@ def recommendation(
     operating_point = [frequency_ghz, input_power_dbm, supply_v]
     if not in_domain([*operating_point, 0, 0], domain)[0]:
         raise ValueError("Operating point is outside the trained sweep domain")
-    disk = qmc.Sobol(d=2, scramble=True, seed=42).random_base2(m=11)
-    radius = domain["gamma_max"] * np.sqrt(disk[:, 0])
-    gamma = np.r_[0j, radius * np.exp(2j * np.pi * disk[:, 1])]
-    points = np.column_stack((np.tile(operating_point, (len(gamma), 1)), gamma.real, gamma.imag))
+    points = load_points(operating_point, domain["gamma_max"])
+    return rank_loads(model, points, count, objective, beta, min_output_power_dbm, min_gain_db)
+
+
+def rank_loads(
+    model: Surrogate,
+    points: np.ndarray,
+    count: int,
+    objective: str,
+    beta: float,
+    min_output_power_dbm: float | None,
+    min_gain_db: float | None,
+) -> list[dict]:
+    gamma = points[:, 3] + 1j * points[:, 4]
     means, spread, margin = model.predict(points)
-    feasible = np.ones(len(points), dtype=bool)
-    for index, constraint in [(0, min_gain_db), (2, min_output_power_dbm)]:
-        if constraint is not None:
-            feasible &= means[:, index] - margin[:, index] >= constraint
+    feasible = constraint_mask(means - margin, min_output_power_dbm, min_gain_db)
     channel = TARGETS.index(objective)
     scores = means[:, channel] + beta * spread[:, channel]
     used = []

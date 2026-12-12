@@ -1,0 +1,32 @@
+IHP SG13G2 single-stage PA transient load-pull
+.lib cornerHBT.lib hbt_typ
+.temp 27
+.options reltol=0.0002 method=gear maxord=2 gmin=1e-11
+
+* Available incident power is referenced to the 50-ohm Thevenin source.
+Vrf drive 0 SIN(0 $source_peak_v $frequency_hz)
+Rsource drive feed 50
+Cinput feed base 220p
+Vbias bias 0 $bias_v
+Rbias bias base 330
+Vcc supply 0 $supply_v
+Rfeed supply choke 3
+Lfeed choke collector 22n
+Xhbt collector base emitter 0 npn13G2v Nx=4 El=2.5 selft=0
+Remitter emitter 0 1
+
+* The tuner reference plane is after DC blocking.
+Coutput collector plane 220p
+Vload plane load 0
+Rload load reactive $load_r_ohm
+$reactance
+Rreturn reactive 0 1e9
+
+.control
+set wr_singlescale
+set numdgt=15
+tran $step $stop $start $step
+wrdata $waveform i(vload) i(vcc) i(vbias) v(collector,emitter)
+quit
+.endc
+.end
