@@ -1,0 +1,10 @@
+{
+  "frequency_ghz": [2.15, 2.30, 2.45, 2.60],
+  "input_power_dbm": [-36, -32, -28, -24, -20],
+  "supply_v": [1.0, 1.1, 1.2],
+  "load_radii": [0.15, 0.30, 0.45, 0.60],
+  "phase_count": 12,
+  "validation_sectors": [1],
+  "calibration_sectors": [6],
+  "test_sectors": [3, 9]
+}
