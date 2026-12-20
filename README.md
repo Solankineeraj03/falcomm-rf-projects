@@ -1,11 +1,17 @@
 # RF Design Projects
 
-Two reproducible implementations of the selected resume projects. Both ran on CPU on an Apple Silicon Mac. The PA example uses a generic Class-AB behavioral simulator. The matching-network benchmark uses two-port full-wave openEMS simulations.
+Two reproducible RF design workflows developed and evaluated on CPU. The PA workflow includes a transistor-level IHP SG13G2 load-pull benchmark using ngspice 47. The EM workflow uses physical GDS layouts, a transmission-line prior and a Gaussian-process residual model with full-wave openEMS verification.
 
-| Project | Resume target | Local result |
+## Final benchmark results
+
+| Project | Prediction evidence | Verified engineering outcome |
 | --- | --- | --- |
-| PA load-pull | 18,000 operating points, 0.6 dB gain MAE, 2.1 percentage-point PAE MAE | 18,000 converged behavioral points, 0.032 dB gain MAE, 0.050 percentage-point PAE MAE on 3,000 held-out points |
-| EM matching | 35% fewer EM evaluations at the same return-loss target | 6 versus 26 evaluations for the exhaustive grid, 76.9% fewer. An early-stop grid needed 4. All methods verified 24.68 dB worst-case return loss against an 18 dB target from 2.34 to 2.54 GHz. |
+| PA load-pull | 0.039 dB gain MAE, 0.062 percentage-point PAE MAE, 99.96% gain R² and 99.64% PAE R² on 512 independent transistor-level simulation points | Found the reference-optimal feasible load in all 6 feasible cases using 6 vs 1,548 ngspice points across 12 conditions. Online wall time was 0.49 vs 30.19 s (62.2× speedup). |
+| EM matching | 0.240 dB worst-band return-loss MAE and 98.94% target classification accuracy for 567 predictions from 21 held-out geometries and 27 targets | Verified all 18 feasible specifications on the complete fine-grid reference. The GP reduced the mean gap to the fine-grid optimum by 54.5% compared with physics-only ranking, with higher solver cost (241 vs 180 evaluations). |
+
+The final PA setup cost was 64.26 s for data generation, training, independent calibration and model loading. The estimated break-even is 26 comparable queries by wall time. The EM reference campaign validated 25 fine-mesh geometries in 163.6 s wall time. Results use simulated RF labels, measured software errors and timings, and explicitly scoped cost estimates. The PA example uses a single typical device corner. The EM example uses one microstrip fixture family.
+
+[Final benchmark methodology, reproduction commands and raw evidence](benchmarks/rf/README.md) · [PA parity](benchmarks/rf/results/pa-parity.png) · [PA lifecycle cost](benchmarks/rf/results/pa-lifecycle.png) · [EM parity](benchmarks/rf/results/em-parity.png)
 
 ## Start
 
@@ -14,7 +20,7 @@ uv sync --locked --python 3.12
 uv run uvicorn pa_load_pull.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open [the PA explorer](http://127.0.0.1:8000/docs) for predictions and load recommendations. The API loads the bundled trained model.
+Open [the PA explorer](http://127.0.0.1:8000/docs) for predictions and load recommendations. The default API uses the original behavioral model. To explore the final calibrated IHP transistor-level model, set `PA_MODEL_PATH=benchmarks/rf/results/pa_final_calibrated.pt` before launching the API.
 
 ```bash
 docker build -f em_matching/Dockerfile -t falcomm-openems:bookworm .
@@ -31,6 +37,7 @@ The EM commands also accept a Python interpreter with native openEMS and CSXCAD 
 - [EM workflow, fixture, and nonlinear validation requirements](em_matching/README.md). [Benchmark](em_matching/results/benchmark.json), [return-loss plot](em_matching/results/return_loss.png), [KLayout GDS](em_matching/results/recommended.gds), and [Touchstone](em_matching/results/recommended.s2p).
 - [EM matching model architecture](em_matching/em-matching-architecture.png).
 - [Open-source RF/EDA workflow](em_matching/README.md#open-source-rfeda-workflow). Generate GDS with GDSFactory, recover and verify the fixture with KLayout, then run ngspice and openEMS from the same file. [Research](em_matching/OPEN_EDA_RESEARCH.md) · [Cross-solver results](em_matching/results/open_eda/comparison.json).
+- [openEMS scalar port impedance bug report](https://github.com/thliebig/openEMS/issues/260) and [proposed regression fix](https://github.com/thliebig/openEMS/pull/261).
 - [GitHub Actions](.github/workflows/validation.yml) runs the Python checks and a two-excitation openEMS solve.
 
 An ADS-backed PA benchmark requires a licensed ADS installation on a supported Windows or Linux host, a parameterized harmonic-balance testbench, and its PA device model or PDK. Recreating the original EM benchmark specifically requires its board stack-up, layouts or geometry bounds, reference planes, return-loss specification, and fixed-grid protocol. [Keysight platform support](https://docs.keysight.com/spaces/flyingpdf/pdfpageexport.action?pageId=7166881).

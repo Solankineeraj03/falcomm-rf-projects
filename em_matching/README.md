@@ -24,6 +24,23 @@ GDS layers 1/0, 2/0, 10/0, and 20/0 carry the traces, ground, board outline, and
 
 ## Validation and comparison
 
+The final retargeting benchmark tests 27 band and complex-load specifications on the same 25-geometry design family. Four coarse geometries are used for GP training and 21 are held out for prediction evaluation. The complete 25-geometry fine-mesh campaign provides a finite-grid reference for design decisions.
+
+| Held-out prediction metric (567 correlated geometry-target pairs) | Transmission-line prior | Residual GP |
+| --- | ---: | ---: |
+| Worst-band return-loss MAE | 0.805 dB | 0.240 dB |
+| Worst-band reflection magnitude mean relative error | 9.03% | 2.76% |
+| 18 dB threshold classification accuracy | 96.47% | 98.94% |
+| False passes | 14 | 4 |
+
+| Verified search policy (18 feasible of 27 targets) | Verified targets | Coarse + fine evaluations | Mean gap to fine-grid optimum |
+| --- | ---: | ---: | ---: |
+| Fixed-grid early stop | 15/18 | 287 | 3.280 dB |
+| Physics-only ranking | 18/18 | 180 | 0.323 dB |
+| Residual GP | 18/18 | 241 | 0.147 dB |
+
+The full fine-grid campaign took 163.6 s wall time and 404.3 s summed FDTD engine time. The residual GP reduced the mean gap to the finite fine-grid optimum by 54.5% versus physics-only ranking. The physics prior required fewer simulations. Each guided policy had the same 16-evaluation budget per target, and false predicted passes were subject to independent fine-mesh verification. [Final benchmark and reproduction](../benchmarks/rf/README.md#em-matching) · [Fine-grid report](../benchmarks/rf/results/em_fine_validation.json) · [Verified search replay](../benchmarks/rf/results/em_verified_replay.json).
+
 Each evaluation excites both ports in independent time-domain runs. Before training, the pipeline parses the Touchstone data, requires the complete frequency grid and 50 Ω references, and checks reciprocity with `max |S21 − S12|` and passivity with the maximum singular value of the two-port matrix. The S-parameters are archived directly from the solver. Screening allows a 0.045 singular-value tolerance on the 0.64 mm mesh. Fine validation uses a 0.42 mm mesh and a 0.025 tolerance. The recommended design's maximum singular value was 1.0081 and its maximum reciprocity error was 0.0012. The reader handles two-port Touchstone 1.0 and full-matrix 2.0 in RI, MA, and DB formats. [IBIS Touchstone specification](https://www.ibis.org/touchstone_ver2.0/).
 
 A scikit-learn Gaussian process learns complex S-parameter residuals around a microstrip transmission-line model. The search warms up with four geometry evaluations, ranks candidates using predicted loaded return loss and model uncertainty, then verifies a passing candidate on the finer mesh. It evaluates the worst input return loss across the band with the specified termination attached at port 2.

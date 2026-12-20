@@ -81,17 +81,19 @@ uv run --locked python -m pa_load_pull benchmark \
   --output work/pa/ihp_benchmark.json
 ```
 
-All 2,880 points converged in ngspice 47. The ensemble's MAE on 480 held-out load-sector points was **0.0449 dB gain** and **0.0678 percentage points PAE**. On 128 off-grid points, its MAE was **0.0374 dB** and **0.0507 percentage points**, compared with **0.3957 dB** and **0.2321 percentage points** for interpolation. The nominal 90% intervals covered 69.8% of held-out gain targets and 81.7% of held-out PAE targets. These results motivate calibration across more load sectors for this device.
+All 2,880 points converged in ngspice 47. The ensemble's MAE on 480 held-out load-sector points was **0.0449 dB gain** and **0.0678 percentage points PAE**. The final benchmark uses 512 additional independent calibration labels and a separate 512-point test set. The model weights remain fixed and the uncertainty intervals use a pooled split-conformal scale. On the independent test, gain MAE is **0.039 dB** and PAE MAE is **0.062 percentage points**. Nominal 90% intervals cover 90.4% of gain labels and 86.9% of PAE labels. PAE coverage remains below nominal. Full simulator verification is required for a design decision.
 
 | Method | Verified feasible cases | Simulator operating-point evaluations across all 12 cases | Median time per verified case | Worst PAE gap to pool best |
 | --- | ---: | ---: | ---: | ---: |
-| PyTorch ensemble | 6 of 6 | 6 | 83.7 ms | 0.0000 percentage points |
-| Inverse-distance interpolation | 6 of 6 | 6 | 82.3 ms | 3.1546 percentage points |
-| Direct ngspice search | 6 of 6 | 1,548 | 2,560.5 ms | Reference |
+| Final calibrated PyTorch ensemble | 6 of 6 | 6 | 79.4 ms | 0.0000 percentage points |
+| Inverse-distance interpolation | 6 of 6 | 6 | 80.9 ms | 3.1546 percentage points |
+| Direct ngspice search | 6 of 6 | 1,548 | 2,359 ms | Reference |
 
-The ensemble selected the same highest-PAE feasible load as direct search in all six feasible cases, using one verified simulation per case. Timings are from one Apple Silicon run with six workers for batched ngspice solves. A separate timestep refinement check at 2.45 GHz, −22 dBm, and 1.2 V changed fundamental load power by at most 0.032% across the matched, inductive, and capacitive examples.
+The final ensemble selected the same highest-PAE feasible load as direct search in all six feasible cases, using one verified simulation per case. Timings are from one Apple Silicon run with six workers for batched ngspice solves. Across all 12 cases, online wall time was 0.49 s for the ensemble and 30.19 s for direct search. The measured 64.26 s setup cost includes the initial labels, training, independent calibration and checkpoint loading. The estimated time break-even is 26 comparable queries. A separate timestep refinement check at 2.45 GHz, −22 dBm, and 1.2 V changed fundamental load power by at most 0.032% across the matched, inductive, and capacitive examples.
 
-[Dataset](results/ihp_load_pull.h5) · [Trained model](results/ihp_surrogate.pt) · [Metrics](results/ihp_metrics.json) · [Held-out parity plot](results/ihp_held_out_parity.png) · [Benchmark](results/ihp_benchmark.json)
+[Final benchmark and reproduction](../benchmarks/rf/README.md#pa-load-pull) · [Calibrated checkpoint](../benchmarks/rf/results/pa_final_calibrated.pt) · [Final metrics](../benchmarks/rf/results/final_benchmark.json) · [Independent test parity](../benchmarks/rf/results/pa-parity.png)
+
+[Original training and held-out dataset](results/ihp_load_pull.h5) · [Original sector-calibrated checkpoint](results/ihp_surrogate.pt) · [Held-out sector metrics](results/ihp_metrics.json) · [Held-out sector parity plot](results/ihp_held_out_parity.png) · [Sector-calibrated benchmark archive](results/ihp_benchmark.json)
 
 ## Run against Keysight ADS
 

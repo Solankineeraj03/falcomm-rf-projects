@@ -1,0 +1,295 @@
+{
+  "amortization": {
+    "case_mix": "Repeated 12-case benchmark mix; expected-value estimate",
+    "estimated_operating_point_break_even_cases": 23,
+    "estimated_time_break_even_cases": 22,
+    "mean_per_case_operating_point_saving": 128.5,
+    "mean_per_case_time_saving_seconds": 2.52610060419344,
+    "repeated_12_case_batches": [
+      {
+        "cases": 12,
+        "direct_total_operating_points": 1548,
+        "direct_total_seconds": 30.81941508431919,
+        "surrogate_total_operating_points": 2886,
+        "surrogate_total_seconds": 55.756676541874185
+      },
+      {
+        "cases": 24,
+        "direct_total_operating_points": 3096,
+        "direct_total_seconds": 61.63883016863838,
+        "surrogate_total_operating_points": 2892,
+        "surrogate_total_seconds": 56.26288437587209
+      },
+      {
+        "cases": 60,
+        "direct_total_operating_points": 7740,
+        "direct_total_seconds": 154.09707542159595,
+        "surrogate_total_operating_points": 2910,
+        "surrogate_total_seconds": 57.781507877865806
+      },
+      {
+        "cases": 120,
+        "direct_total_operating_points": 15480,
+        "direct_total_seconds": 308.1941508431919,
+        "surrogate_total_operating_points": 2940,
+        "surrogate_total_seconds": 60.31254704785533
+      },
+      {
+        "cases": 300,
+        "direct_total_operating_points": 38700,
+        "direct_total_seconds": 770.4853771079797,
+        "surrogate_total_operating_points": 3030,
+        "surrogate_total_seconds": 67.90566455782391
+      }
+    ]
+  },
+  "archived_dataset_replay_check": {
+    "max_absolute_target_difference": {
+      "gain_db": 0.0,
+      "output_power_dbm": 0.0,
+      "pae_pct": 0.0
+    },
+    "same_dataset_id": true,
+    "same_inputs": true,
+    "same_splits": true
+  },
+  "candidate_feasibility": {
+    "actual_feasible": 382,
+    "actual_infeasible": 1166,
+    "converged_candidates": 1548,
+    "predicted_lower_empirical_bound": {
+      "false_positive_rate_pct": 0.0,
+      "fn": 7,
+      "fp": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 98.16753926701571,
+      "tn": 1166,
+      "tp": 375
+    },
+    "predicted_mean": {
+      "false_positive_rate_pct": 0.08576329331046312,
+      "fn": 4,
+      "fp": 1,
+      "precision_pct": 99.73614775725594,
+      "recall_pct": 98.95287958115183,
+      "tn": 1165,
+      "tp": 378
+    }
+  },
+  "dataset_id": "ed3f7aa479592fcc17177684979af4ffd877c8f9ee7b1b6608ae2766821f0128",
+  "decision_benchmark_seconds_including_off_grid": 34.8783203328494,
+  "environment": {
+    "architecture": "arm64",
+    "ngspice_version": "ngspice-47",
+    "ngspice_workers": 6,
+    "os": "macOS-15.1.1-arm64-arm-64bit",
+    "torch_threads": 1,
+    "torch_version": "2.15.0"
+  },
+  "model_load_seconds": 0.011937707895413041,
+  "off_grid_accounting": {
+    "backend_batch_calls": 1,
+    "native_ngspice_transient_launches": 128,
+    "operating_points": 128,
+    "retries": 0,
+    "solver_batch_wall_seconds": 2.901351167121902
+  },
+  "off_grid_accuracy": {
+    "attempted_points": 128,
+    "converged_points": 128,
+    "interpolation": {
+      "mae": {
+        "gain_db": 0.3956889254276917,
+        "output_power_dbm": 0.3956889254276918,
+        "pae_pct": 0.23214051358454943
+      },
+      "p95_absolute_error": {
+        "gain_db": 1.1252886801271553,
+        "output_power_dbm": 1.1252886801271567,
+        "pae_pct": 0.941126009433138
+      }
+    },
+    "surrogate": {
+      "interval_coverage": {
+        "gain_db": 0.796875,
+        "output_power_dbm": 0.796875,
+        "pae_pct": 0.9296875
+      },
+      "mae": {
+        "gain_db": 0.037444271160442785,
+        "output_power_dbm": 0.03744427116044266,
+        "pae_pct": 0.05073718894953591
+      },
+      "p95_absolute_error": {
+        "gain_db": 0.12690517492724074,
+        "output_power_dbm": 0.12690517492723957,
+        "pae_pct": 0.1458573156857821
+      }
+    }
+  },
+  "offline_generation": {
+    "backend_batch_calls": 12,
+    "converged_rows": 2880,
+    "native_ngspice_transient_launches": 2882,
+    "operating_points": 2880,
+    "retries": 2,
+    "rows": 2880,
+    "seconds": 51.80023441603407,
+    "solver_batch_wall_seconds": 51.74740524752997
+  },
+  "offline_total_seconds": 55.23853099998087,
+  "online": {
+    "direct": {
+      "backend_batch_calls": 12,
+      "backend_calls": 12,
+      "constraint_violations": 1166,
+      "failed_points": 0,
+      "false_feasible_cases_after_verification": 0,
+      "max_pae_gap_pp": null,
+      "mean_all_case_seconds": 2.5682845903599323,
+      "mean_pae_gap_pp": null,
+      "median_case_ms": 2332.9503539716825,
+      "median_verified_case_ms": 2385.0410419981927,
+      "median_verified_case_seconds": 2.3850410419981927,
+      "missed_reference_feasible_cases": 0,
+      "native_ngspice_transient_launches": 1549,
+      "operating_points": 1548,
+      "p95_verified_case_ms": 2685.8405106468126,
+      "per_case_seconds": [
+        3.5675035000313073,
+        3.4570185421034694,
+        2.425509416963905,
+        2.48322766716592,
+        2.292880999855697,
+        2.3213280409108847,
+        2.7533781251404434,
+        2.2609959580004215,
+        2.2801815420389175,
+        2.3120164580177516,
+        2.3445726670324802,
+        2.320802167057991
+      ],
+      "reference_best_matches": 0,
+      "rejected_candidate_verifications": 1166,
+      "retries": 1,
+      "simulator_points": 1548,
+      "solver_batch_wall_seconds": 30.816560748266056,
+      "total_online_seconds": 30.81941508431919,
+      "verified_cases": 6
+    },
+    "interpolation": {
+      "backend_batch_calls": 6,
+      "backend_calls": 6,
+      "constraint_violations": 0,
+      "failed_points": 0,
+      "false_feasible_cases_after_verification": 0,
+      "max_pae_gap_pp": 3.154605986094152,
+      "mean_all_case_seconds": 0.04151491997375464,
+      "mean_pae_gap_pp": 2.4117844060698554,
+      "median_case_ms": 38.659853977151215,
+      "median_verified_case_ms": 79.52529145404696,
+      "median_verified_case_seconds": 0.07952529145404696,
+      "missed_reference_feasible_cases": 0,
+      "native_ngspice_transient_launches": 6,
+      "operating_points": 6,
+      "p95_verified_case_ms": 93.49733317503706,
+      "per_case_seconds": [
+        0.00031945807859301567,
+        0.0005998329725116491,
+        0.0960176249500364,
+        0.085936457850039,
+        0.0005886249709874392,
+        0.0006900830194354057,
+        0.08013158291578293,
+        0.07662962493486702,
+        0.0004463749937713146,
+        0.000562167027965188,
+        0.078918999992311,
+        0.07733820797875524
+      ],
+      "reference_best_matches": 0,
+      "rejected_candidate_verifications": 0,
+      "retries": 0,
+      "simulator_points": 6,
+      "solver_batch_wall_seconds": 0.49131383397616446,
+      "total_online_seconds": 0.4981790396850556,
+      "verified_cases": 6
+    },
+    "surrogate": {
+      "backend_batch_calls": 6,
+      "backend_calls": 6,
+      "constraint_violations": 0,
+      "failed_points": 0,
+      "false_feasible_cases_after_verification": 0,
+      "max_pae_gap_pp": 0.0,
+      "mean_all_case_seconds": 0.042183986166492105,
+      "mean_pae_gap_pp": 0.0,
+      "median_case_ms": 38.59756200108677,
+      "median_verified_case_ms": 75.93135407660156,
+      "median_verified_case_seconds": 0.07593135407660156,
+      "missed_reference_feasible_cases": 0,
+      "native_ngspice_transient_launches": 6,
+      "operating_points": 6,
+      "p95_verified_case_ms": 108.36329229641706,
+      "per_case_seconds": [
+        0.0014092088676989079,
+        0.0014754580333828926,
+        0.1183283340651542,
+        0.07571966596879065,
+        0.0011680829338729382,
+        0.0006672090385109186,
+        0.07846816699020565,
+        0.07592274993658066,
+        0.0006896669510751963,
+        0.0006842908915132284,
+        0.07593995821662247,
+        0.07573504210449755
+      ],
+      "reference_best_matches": 6,
+      "rejected_candidate_verifications": 0,
+      "retries": 0,
+      "simulator_points": 6,
+      "solver_batch_wall_seconds": 0.4663947077933699,
+      "total_online_seconds": 0.5062078339979053,
+      "verified_cases": 6
+    }
+  },
+  "provenance": {
+    "backend": "ngspice-transient",
+    "device_model": "IHP SG13G2 npn13G2v VBIC, 4 fingers, typical, 27 C, isothermal",
+    "measurement": {
+      "samples_per_cycle": 192,
+      "timestep_divisors": [
+        1,
+        2,
+        4
+      ],
+      "window_cycles": 8
+    },
+    "model_sha256": {
+      "cornerHBT.lib": "b907e1b9681d4ca389e511525dda0babe4193e9893d1ba07fad5751e6a08eddd",
+      "sg13g2_hbt_mod.lib": "370f15b1a125a58cc44964cc7291f7d018e7b74c6731bd332a00fab53f94503d",
+      "sg13g2_hbt_stat.lib": "badafaca780a89ab2a7a2ebb4b3e04d0f482e0f52f6c6677f29c419fd99fccc2"
+    },
+    "netlist_sha256": "818049cb090044b2dd7b8efdde86de765b0feae2d7ff9d282ac7d39f5d148a2c",
+    "pdk_revision": "e73adb4045731ddec21634146d536380057f6a26",
+    "reference_plane": "50-ohm available input power and tuner-side fundamental load power",
+    "version": "ngspice-47"
+  },
+  "training": {
+    "best_epochs": [
+      167,
+      179,
+      168,
+      163
+    ],
+    "cpu_threads": 1,
+    "metrics": {
+      "gain_db": 0.044895525668885126,
+      "output_power_dbm": 0.04489552566888511,
+      "pae_pct": 0.06782579036739875
+    },
+    "model_bytes": 157915,
+    "seconds": 3.4382965839467943
+  }
+}
