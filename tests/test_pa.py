@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 from string import Template
@@ -11,7 +12,9 @@ import pytest
 
 from pa_load_pull.ads_extract import real_scalar
 from pa_load_pull.api import create_app
+from pa_load_pull.benchmark import benchmark
 from pa_load_pull.dataset import evaluate, generate, load
+from pa_load_pull.ngspice_pa import BIAS_V, NgspicePA, reduce_waveform, tuner_reactance
 from pa_load_pull.search import recommendation, verify
 from pa_load_pull.simulators import BehavioralPA, KeysightADS, render_netlist
 from pa_load_pull.surrogate import Surrogate, train
@@ -148,6 +151,108 @@ def test_bundled_metrics_and_verified_recommendations():
     assert metrics["dataset_id"] == verified["dataset_id"]
     assert len(verified["candidates"]) == 8
     assert all(candidate["converged"] for candidate in verified["candidates"])
+
+
+def test_benchmark_verifies_constraints_and_accounts_for_simulator_cost():
+    model = Surrogate.read(ROOT / "behavioral_surrogate.pt")
+    report = benchmark(
+        model,
+        ROOT / "behavioral_load_pull.h5",
+        lambda _: BehavioralPA(),
+        [(2.45, 10.0, 4.25), (2.45, -14.0, 4.25)],
+        off_grid_power=3,
+        pool_power=8,
+        budget=1,
+        min_output_power_dbm=17.0,
+        min_gain_db=None,
+    )
+    summary = report["search_summary"]
+    assert report["off_grid_accuracy"]["converged_points"] == 8
+    assert summary["direct"]["simulator_points"] == 2 * 257
+    assert summary["direct"]["backend_calls"] == 2
+    assert summary["direct"]["verified_cases"] == 1
+    assert summary["surrogate"]["simulator_points"] == 1
+    for method in ("surrogate", "interpolation"):
+        result = report["cases"][0][method]
+        assert result["selected"]["simulation"]["output_power_dbm"] >= 17
+        assert result["pae_gap_pp"] >= -1e-9
+        assert report["cases"][1][method]["selected"] is None
+
+
+def test_benchmark_leaves_gaps_unknown_when_reference_solves_fail():
+    class NoConvergence(BehavioralPA):
+        def run(self, points):
+            failed = np.full(len(points), np.nan)
+            return failed, failed, ["No convergence"] * len(points)
+
+    report = benchmark(
+        Surrogate.read(ROOT / "behavioral_surrogate.pt"),
+        ROOT / "behavioral_load_pull.h5",
+        lambda _: NoConvergence(),
+        [(2.45, 10.0, 4.25)],
+        off_grid_power=2,
+        pool_power=4,
+        budget=1,
+        min_output_power_dbm=17.0,
+        min_gain_db=None,
+    )
+    assert report["off_grid_accuracy"]["converged_points"] == 0
+    assert report["off_grid_accuracy"]["surrogate"]["interval_coverage"] is None
+    assert report["cases"][0]["surrogate"]["pae_gap_pp"] is None
+    assert report["search_summary"]["direct"]["failed_points"] == 17
+    assert report["search_summary"]["direct"]["verified_cases"] == 0
+    json.dumps(report, allow_nan=False)
+
+
+def test_ngspice_reduction_uses_fundamental_load_current_and_both_dc_supplies():
+    point = np.array([2.45, -25, 1.1, 0, 0])
+    cycles = np.linspace(40, 57, 17 * 192 + 1)
+    phase = 2 * np.pi * cycles
+    waveform = np.column_stack(
+        (
+            cycles / 2.45e9,
+            0.005 * np.cos(phase) + 0.002 * np.sin(2 * phase),
+            np.full_like(cycles, -0.003),
+            np.full_like(cycles, -0.001),
+            np.ones_like(cycles),
+        )
+    )
+    rf, dc = reduce_waveform(waveform, point)
+    assert rf == pytest.approx(50 * 0.005**2 / 2)
+    assert dc == pytest.approx(1.1 * 0.003 + BIAS_V * 0.001)
+    waveform[-1, 4] = 2.3
+    with pytest.raises(ValueError, match="exceeded the model card limit"):
+        reduce_waveform(waveform, point)
+
+
+def test_ngspice_tuner_synthesizes_requested_reactance():
+    omega = 2 * np.pi * 2.45e9
+    assert tuner_reactance(0, omega) == "Vreact reactive 0 0"
+    for reactance, name in [(15, "Lreact"), (-15, "Creact")]:
+        element, _, _, value = tuner_reactance(reactance, omega).split()
+        assert element == name
+        actual = omega * float(value) if reactance > 0 else -1 / (omega * float(value))
+        assert actual == pytest.approx(reactance)
+
+
+def test_ihp_ngspice_transient_solves():
+    models = os.environ.get("FALCOMM_PA_IHP_MODELS")
+    if not models:
+        pytest.skip("Set FALCOMM_PA_IHP_MODELS to the pinned IHP model directory")
+    simulator = NgspicePA(os.environ.get("FALCOMM_PA_NGSPICE", "ngspice"), Path(models))
+    points = np.array(
+        [
+            [2.45, -32, 1.0, -0.2999999999999999, 0.5196152422706632],
+            [2.45, -28, 1.1, 0.15000000000000002, 0.25980762113533157],
+            [2.45, -22, 1.2, 0, -0.6],
+            [2.15, -20, 1.1, 2.7554552980815448e-17, 0.45],
+        ]
+    )
+    targets, dc, errors = evaluate(simulator, points)
+    assert not any(errors), errors
+    assert (dc > 0).all()
+    np.testing.assert_allclose(targets[:, 2] - points[:, 1], targets[:, 0])
+    assert ((targets[:, 1] > 0) & (targets[:, 1] <= 100)).all()
 
 
 def test_fastapi_serves_single_batch_validation_and_search():

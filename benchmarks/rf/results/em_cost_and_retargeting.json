@@ -1,0 +1,4891 @@
+{
+  "source": {
+    "benchmark_json_sha256": "04c78392edb4d0003f8dc0fa64203058ba7fe049fbcac168400673369a51a50f",
+    "sparameters_h5_sha256": "eb0577a30e195698ed914baa90970c0c45eccaa01daabd22152a1613b56c8dc4",
+    "numpy_version": "2.5.5",
+    "scikit_learn_version": "1.9.1"
+  },
+  "original_archived_cost": {
+    "target": {
+      "low_ghz": 2.34,
+      "high_ghz": 2.54,
+      "return_loss_db": 18.0,
+      "load_r_ohm": 25.0,
+      "load_x_ohm": 0.0
+    },
+    "backend": {
+      "solver": "openEMS",
+      "image": "falcomm-openems:bookworm",
+      "image_id": "sha256:116d31a1179abd1c490ab5f999a9acf7368390671fad3a47f9a3a0624597457c"
+    },
+    "methods": {
+      "fixed_grid": {
+        "geometry_evaluations": 26,
+        "port_excitations": 52,
+        "summed_engine_elapsed_s": 217.35,
+        "coarse_engine_elapsed_s": 201.06,
+        "fine_engine_elapsed_s": 16.29,
+        "verified_return_loss_db": 24.675356054871838
+      },
+      "early_stop_grid": {
+        "geometry_evaluations": 4,
+        "port_excitations": 8,
+        "summed_engine_elapsed_s": 40.43,
+        "coarse_engine_elapsed_s": 24.14,
+        "fine_engine_elapsed_s": 16.29,
+        "verified_return_loss_db": 24.675356054871838
+      },
+      "surrogate": {
+        "geometry_evaluations": 6,
+        "port_excitations": 12,
+        "summed_engine_elapsed_s": 56.45,
+        "coarse_engine_elapsed_s": 40.16,
+        "fine_engine_elapsed_s": 16.29,
+        "verified_return_loss_db": 24.675356054871838
+      }
+    },
+    "coarse_engine_duration_s": {
+      "n": 25,
+      "min": 8.01,
+      "median": 8.04,
+      "max": 8.1
+    },
+    "gp_reduction_vs_exhaustive_pct": 74.02806533241315,
+    "gp_speedup_vs_exhaustive_engine_work": 3.8503100088573956,
+    "gp_extra_cost_vs_early_stop_pct": 39.624041553302014,
+    "cost_definition": "Sum of logged FDTD engine elapsed seconds for each method's logical geometry evaluations including both port excitations at 0.64 or 0.42 mm. These durations were measured in the archived runs. Because search methods may reuse cache entries and the exhaustive solver supports parallel workers, this is a reconstruction of serial engine work, excluding setup, container launch, I/O, cache overhead and model evaluation. It is not measured end-to-end wall time per method.",
+    "run_records": [
+      {
+        "run_id": "3a4c664fa69d7d4fe61a9c7389c79173c316febbdbf8ed6002f057420375e222",
+        "geometry": {
+          "length_mm": 9.0,
+          "width_mm": 2.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.02,
+          4.0
+        ],
+        "fdtd_cells": [
+          31434,
+          31434
+        ],
+        "port_iterations": [
+          5676,
+          5412
+        ],
+        "engine_elapsed_s": 8.02,
+        "log_sha256": "bb7216ec03acb4283825d4d534dba0348e879b3018028c6716bab5b42d832043"
+      },
+      {
+        "run_id": "569b7ee97af384352fc134af77f073149b8e0ea0d211b516dcff31d6c40365a5",
+        "geometry": {
+          "length_mm": 9.0,
+          "width_mm": 2.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.01,
+          4.07
+        ],
+        "fdtd_cells": [
+          33046,
+          33046
+        ],
+        "port_iterations": [
+          7812,
+          7875
+        ],
+        "engine_elapsed_s": 8.08,
+        "log_sha256": "3168d036c3ca50873b6e83b5cea4b3b29d8ad76885f431d7fec4a85f08f0fda2"
+      },
+      {
+        "run_id": "a68ac00516efe492761fcff3987f222d8e84c98b5e5b8e3b684e9c1cfa940a9a",
+        "geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.01,
+          4.03
+        ],
+        "fdtd_cells": [
+          33046,
+          33046
+        ],
+        "port_iterations": [
+          5292,
+          5355
+        ],
+        "engine_elapsed_s": 8.04,
+        "log_sha256": "741066e1c117a0ce4c13a37cd2f228ac02703f481e55ac19fdda747ba5f5829e"
+      },
+      {
+        "run_id": "0007c8842275ad61445b9bcb8394ef9ebe5f07786fafff6b5dc3d6ecf6768ca7",
+        "geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.02,
+          4.0
+        ],
+        "fdtd_cells": [
+          33046,
+          33046
+        ],
+        "port_iterations": [
+          7904,
+          7852
+        ],
+        "engine_elapsed_s": 8.02,
+        "log_sha256": "53ee8f923af3d530e81bb1f284439335146fe33fed63d5a05f2dc7b2f802f63a"
+      },
+      {
+        "run_id": "9f5bf46e83227a87ebaede66677f462dfe6ec82e418700fa492988a64dafded3",
+        "geometry": {
+          "length_mm": 9.0,
+          "width_mm": 4.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.03,
+          4.02
+        ],
+        "fdtd_cells": [
+          33046,
+          33046
+        ],
+        "port_iterations": [
+          5512,
+          5356
+        ],
+        "engine_elapsed_s": 8.05,
+        "log_sha256": "33edc3b1eb8fdd2359b1ba2f98859af78c912462420465df885024bd7cac962f"
+      },
+      {
+        "run_id": "125dd67873e6777d869ea436db4e8b9416527bd7e7fa2b39593ecb08511317f6",
+        "geometry": {
+          "length_mm": 12.0,
+          "width_mm": 2.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.01,
+          4.0
+        ],
+        "fdtd_cells": [
+          33462,
+          33462
+        ],
+        "port_iterations": [
+          7788,
+          7920
+        ],
+        "engine_elapsed_s": 8.01,
+        "log_sha256": "d7d889720e7fe3ba46cefa70c9a1108ad21f1b2d1af2d0b8b4e495b1ac002012"
+      },
+      {
+        "run_id": "4d32c7b77256f1e559bca16cb1862879609acce1e3ab5bdf180402b1b28fef28",
+        "geometry": {
+          "length_mm": 12.0,
+          "width_mm": 2.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.03,
+          4.07
+        ],
+        "fdtd_cells": [
+          35178,
+          35178
+        ],
+        "port_iterations": [
+          6867,
+          6615
+        ],
+        "engine_elapsed_s": 8.1,
+        "log_sha256": "54cf82a7fe164a070ca155cb15fc3229df591138ed6c405669a264131e6296d4"
+      },
+      {
+        "run_id": "cceb83745738112025a17543ec2bffe1178751fd7758e6be5b2ca2e8e4c972a9",
+        "geometry": {
+          "length_mm": 12.0,
+          "width_mm": 3.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.02,
+          4.05
+        ],
+        "fdtd_cells": [
+          35178,
+          35178
+        ],
+        "port_iterations": [
+          7182,
+          6741
+        ],
+        "engine_elapsed_s": 8.07,
+        "log_sha256": "b2ac0a8befa197048ff5d4ee8dd1e46574c835e977854db660fff7306d643d12"
+      },
+      {
+        "run_id": "c5aa9d8ea36ce29347776f433925a837cc7b66dfd189ec2be6981147d4d62162",
+        "geometry": {
+          "length_mm": 12.0,
+          "width_mm": 3.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.01,
+          4.02
+        ],
+        "fdtd_cells": [
+          35178,
+          35178
+        ],
+        "port_iterations": [
+          6916,
+          6552
+        ],
+        "engine_elapsed_s": 8.03,
+        "log_sha256": "d9a12ba9d9d554106a6f83bbf7b9502778d92fc09eac4f01dbe6689e90f24acc"
+      },
+      {
+        "run_id": "bf9ff89612f209713de2fe6773cd5cc2f7d26b579c3269c5d14bf7782be2989d",
+        "geometry": {
+          "length_mm": 12.0,
+          "width_mm": 4.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.01,
+          4.01
+        ],
+        "fdtd_cells": [
+          35178,
+          35178
+        ],
+        "port_iterations": [
+          7748,
+          6812
+        ],
+        "engine_elapsed_s": 8.02,
+        "log_sha256": "03a84a3869347db860766d28f697914850babb2aa4bbc4b37f2f23bb30bc6ca1"
+      },
+      {
+        "run_id": "6884de5a5842b8b827bbbff12490475866177bc725274159b76c71c76f2ac75c",
+        "geometry": {
+          "length_mm": 15.0,
+          "width_mm": 2.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.0,
+          4.03
+        ],
+        "fdtd_cells": [
+          35997,
+          35997
+        ],
+        "port_iterations": [
+          7392,
+          6996
+        ],
+        "engine_elapsed_s": 8.03,
+        "log_sha256": "b197cc7bead129ea46f38d4c5e0b6c7e857b3deeb8a5a5f42e92c45a6a55c619"
+      },
+      {
+        "run_id": "91b1bc10d9cb2186afc26e7bde86cdc129073288770fd6ebb4f1ed97df8b0f4a",
+        "geometry": {
+          "length_mm": 15.0,
+          "width_mm": 2.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.01,
+          4.05
+        ],
+        "fdtd_cells": [
+          37843,
+          37843
+        ],
+        "port_iterations": [
+          7686,
+          6678
+        ],
+        "engine_elapsed_s": 8.06,
+        "log_sha256": "944b5646f657747a3568653460633a6c59d865a75747c1c2f365c9e0db4dce0d"
+      },
+      {
+        "run_id": "81b08de955320a6f867309974fa682922c06db6132913a05d31170a3d36fe965",
+        "geometry": {
+          "length_mm": 15.0,
+          "width_mm": 3.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.01,
+          4.0
+        ],
+        "fdtd_cells": [
+          37843,
+          37843
+        ],
+        "port_iterations": [
+          5544,
+          5418
+        ],
+        "engine_elapsed_s": 8.01,
+        "log_sha256": "4ce748c69b8ed31c55c41c57dcf13b4952ce43accd58b8898a8b1cd1a3c94398"
+      },
+      {
+        "run_id": "2cf70b403a8e28c1103bbd1ed4d58d820854a4b613be997ba4256da16f15f764",
+        "geometry": {
+          "length_mm": 15.0,
+          "width_mm": 3.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.02,
+          4.01
+        ],
+        "fdtd_cells": [
+          37843,
+          37843
+        ],
+        "port_iterations": [
+          6812,
+          6552
+        ],
+        "engine_elapsed_s": 8.03,
+        "log_sha256": "0153ce4339831a2a981d6d5afe8eb3d8200b6c97f2489e562e1a47ba58c836a9"
+      },
+      {
+        "run_id": "a1faff91772d5d75e714df5b039dd842000da7f3c7c877ed004f7f5dc7900314",
+        "geometry": {
+          "length_mm": 15.0,
+          "width_mm": 4.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.02,
+          4.03
+        ],
+        "fdtd_cells": [
+          37843,
+          37843
+        ],
+        "port_iterations": [
+          6500,
+          6344
+        ],
+        "engine_elapsed_s": 8.05,
+        "log_sha256": "e12b2230aef34b4a915e65ac6b96c5613ab1379cc98204841143ec7f89b8573a"
+      },
+      {
+        "run_id": "9632c017c5274b94f4c6a2d3de5bae666116cfaaefde0dd0c15a26c0e3a2f364",
+        "geometry": {
+          "length_mm": 18.0,
+          "width_mm": 2.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.01,
+          4.08
+        ],
+        "fdtd_cells": [
+          38532,
+          38532
+        ],
+        "port_iterations": [
+          6666,
+          6600
+        ],
+        "engine_elapsed_s": 8.09,
+        "log_sha256": "332077b271340153dd2932b31045319856b0d8027f0329673aaf0a9193ebd728"
+      },
+      {
+        "run_id": "e251373b1b9fd23e80a15781a09abb463ceca0c443585a881d4e026bc35a99f1",
+        "geometry": {
+          "length_mm": 18.0,
+          "width_mm": 2.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.03,
+          4.03
+        ],
+        "fdtd_cells": [
+          40508,
+          40508
+        ],
+        "port_iterations": [
+          6804,
+          6930
+        ],
+        "engine_elapsed_s": 8.06,
+        "log_sha256": "4b331193965ccd5c4469df40299a828f3eaf9b03717f3ac86ec87f52ef6f3d65"
+      },
+      {
+        "run_id": "10b4e72da9c2f1fc26413563415edf08bc644af16c746ac963e065c9888f790e",
+        "geometry": {
+          "length_mm": 18.0,
+          "width_mm": 3.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.01,
+          4.01
+        ],
+        "fdtd_cells": [
+          40508,
+          40508
+        ],
+        "port_iterations": [
+          6930,
+          6930
+        ],
+        "engine_elapsed_s": 8.02,
+        "log_sha256": "82c152906f8aecca621f43b2f349306c9360ff5326503170499fd4c50a9ecac4"
+      },
+      {
+        "run_id": "91c8476546acd27db821de8703aa0e3611cbf29b52e2d6ae5c1cd41d1799bee5",
+        "geometry": {
+          "length_mm": 18.0,
+          "width_mm": 3.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.02,
+          4.01
+        ],
+        "fdtd_cells": [
+          40508,
+          40508
+        ],
+        "port_iterations": [
+          7072,
+          6812
+        ],
+        "engine_elapsed_s": 8.03,
+        "log_sha256": "c8e29476c82036396bb9d0a8537163adf32bf514fa8f6fefde46559a475aa21b"
+      },
+      {
+        "run_id": "804a8a05aac495bed84aeed1fe7f71b15488c84ba1aab04ffe50e7584e2e4ee5",
+        "geometry": {
+          "length_mm": 18.0,
+          "width_mm": 4.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.02,
+          4.0
+        ],
+        "fdtd_cells": [
+          40508,
+          40508
+        ],
+        "port_iterations": [
+          6968,
+          6552
+        ],
+        "engine_elapsed_s": 8.02,
+        "log_sha256": "a61cd2eb2dce9d523152561e03c11b846ac80522eac0e732bdd7bf19d7539c96"
+      },
+      {
+        "run_id": "d992df09a6b15dd988e817f11dcf98f6b0257b5710abde4c9e9ccd3b474a8606",
+        "geometry": {
+          "length_mm": 21.0,
+          "width_mm": 2.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.0,
+          4.02
+        ],
+        "fdtd_cells": [
+          40560,
+          40560
+        ],
+        "port_iterations": [
+          7194,
+          6864
+        ],
+        "engine_elapsed_s": 8.02,
+        "log_sha256": "b7085e4f323d27161d9d8d98f15018f0630b21cdd487a51377ebb550453f22bd"
+      },
+      {
+        "run_id": "ec8bb2ee0e8921a07a8bf588ed126ec92d8c88db1b676c2b634782c2a9f2bc52",
+        "geometry": {
+          "length_mm": 21.0,
+          "width_mm": 2.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.03,
+          4.03
+        ],
+        "fdtd_cells": [
+          42640,
+          42640
+        ],
+        "port_iterations": [
+          6615,
+          6552
+        ],
+        "engine_elapsed_s": 8.06,
+        "log_sha256": "3aa0f02498c11ebfea40ec41874598f979a4018ef329bd41f2f3c4d4ffdd142b"
+      },
+      {
+        "run_id": "3c4712597162767ab64f10017a10f6e7e3a4be7860b4cdaff14e664e72141fe0",
+        "geometry": {
+          "length_mm": 21.0,
+          "width_mm": 3.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.03,
+          4.01
+        ],
+        "fdtd_cells": [
+          42640,
+          42640
+        ],
+        "port_iterations": [
+          5166,
+          5229
+        ],
+        "engine_elapsed_s": 8.04,
+        "log_sha256": "b0c30197f6d4b9918de4aa5b068e6b24a84b4854331918dbd1f4f438f7488bcb"
+      },
+      {
+        "run_id": "b36bce9a5bc2cd2450fd59d3f034c593992ed9cff170f49eddaac126ce8d1a4f",
+        "geometry": {
+          "length_mm": 21.0,
+          "width_mm": 3.65
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.04,
+          4.02
+        ],
+        "fdtd_cells": [
+          42640,
+          42640
+        ],
+        "port_iterations": [
+          5044,
+          5304
+        ],
+        "engine_elapsed_s": 8.06,
+        "log_sha256": "41c5305e8104b616a34594f0845074615458a9ea97dd080ab668c49b8f9b38cc"
+      },
+      {
+        "run_id": "91186c0a7ba082e1ca3146ce589125d34044b4eb3484fd1db3c15780d6edeb62",
+        "geometry": {
+          "length_mm": 21.0,
+          "width_mm": 4.15
+        },
+        "mesh_mm": 0.64,
+        "requested_threads": 2,
+        "port_engine_s": [
+          4.03,
+          4.01
+        ],
+        "fdtd_cells": [
+          42640,
+          42640
+        ],
+        "port_iterations": [
+          5044,
+          5096
+        ],
+        "engine_elapsed_s": 8.04,
+        "log_sha256": "2f03561d026c0b535e9085632c82364274510bdc3f20b40be7a14f36133daeab"
+      },
+      {
+        "run_id": "7dce27c9402d8dc94755b5387683a24f15d95cf9d12d32b9ce9ffb0aad88f541",
+        "geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.15
+        },
+        "mesh_mm": 0.42,
+        "requested_threads": 2,
+        "port_engine_s": [
+          8.09,
+          8.2
+        ],
+        "fdtd_cells": [
+          99918,
+          99918
+        ],
+        "port_iterations": [
+          8848,
+          8374
+        ],
+        "engine_elapsed_s": 16.29,
+        "log_sha256": "1411477687398dee3e7e5d5cd7182b11df693fb08e7e39eb659e5bf82c6a6324"
+      }
+    ]
+  },
+  "coarse_retargeting": {
+    "protocol": {
+      "centers_ghz": [
+        2.1,
+        2.44,
+        2.78
+      ],
+      "width_ghz": 0.2,
+      "resistance_ohm": [
+        20.0,
+        25.0,
+        35.0
+      ],
+      "reactance_ohm": [
+        -10.0,
+        0.0,
+        10.0
+      ],
+      "return_loss_target_db": 18.0,
+      "targets": 27,
+      "coarse_mesh_mm": 0.64,
+      "pool": [
+        {
+          "length_mm": 9.0,
+          "width_mm": 2.15
+        },
+        {
+          "length_mm": 9.0,
+          "width_mm": 2.65
+        },
+        {
+          "length_mm": 9.0,
+          "width_mm": 3.15
+        },
+        {
+          "length_mm": 9.0,
+          "width_mm": 3.65
+        },
+        {
+          "length_mm": 9.0,
+          "width_mm": 4.15
+        },
+        {
+          "length_mm": 12.0,
+          "width_mm": 2.15
+        },
+        {
+          "length_mm": 12.0,
+          "width_mm": 2.65
+        },
+        {
+          "length_mm": 12.0,
+          "width_mm": 3.15
+        },
+        {
+          "length_mm": 12.0,
+          "width_mm": 3.65
+        },
+        {
+          "length_mm": 12.0,
+          "width_mm": 4.15
+        },
+        {
+          "length_mm": 15.0,
+          "width_mm": 2.15
+        },
+        {
+          "length_mm": 15.0,
+          "width_mm": 2.65
+        },
+        {
+          "length_mm": 15.0,
+          "width_mm": 3.15
+        },
+        {
+          "length_mm": 15.0,
+          "width_mm": 3.65
+        },
+        {
+          "length_mm": 15.0,
+          "width_mm": 4.15
+        },
+        {
+          "length_mm": 18.0,
+          "width_mm": 2.15
+        },
+        {
+          "length_mm": 18.0,
+          "width_mm": 2.65
+        },
+        {
+          "length_mm": 18.0,
+          "width_mm": 3.15
+        },
+        {
+          "length_mm": 18.0,
+          "width_mm": 3.65
+        },
+        {
+          "length_mm": 18.0,
+          "width_mm": 4.15
+        },
+        {
+          "length_mm": 21.0,
+          "width_mm": 2.15
+        },
+        {
+          "length_mm": 21.0,
+          "width_mm": 2.65
+        },
+        {
+          "length_mm": 21.0,
+          "width_mm": 3.15
+        },
+        {
+          "length_mm": 21.0,
+          "width_mm": 3.65
+        },
+        {
+          "length_mm": 21.0,
+          "width_mm": 4.15
+        }
+      ],
+      "warmup_indices": [
+        12,
+        4,
+        24,
+        0
+      ],
+      "geometry_holdout_count": 21,
+      "guided_coarse_call_cap": 15,
+      "description": "Retrospective coarse screening using independently excited two-port S-parameters. Every target is a new search with no data carried across targets. The exhaustive 25-call reference determines if a passing geometry exists in the finite pool. Fixed grid, physics-only prior ordering, and residual GP share a 15-call coarse cap. GP uses 4 original maximin warm-ups and then refits after probes. Screening requires observed coarse return loss >=18 dB; no fine-mesh attempts are assumed for this broader sweep. Prior/GP error metrics use only the same 21 held-out geometries after the 4 warmup calls. The 567 retargeted predictions are correlated; they are recalculations of the same archived S-matrices, not independent EM simulations. Reconstructed engine cost charges each logical coarse call using its archived measured duration, excluding inference/setup and parallelism; no new runtime claimed."
+    },
+    "coarse_feasible_cases": 18,
+    "methods": {
+      "exhaustive_oracle": {
+        "coarse_screening_successes": 18,
+        "coarse_feasible_cases": 18,
+        "feasible_case_misses": 0,
+        "success_rate_on_feasible_cases": 1.0,
+        "coarse_calls_all_cases": 675,
+        "coarse_calls_feasible_cases": 450,
+        "coarse_calls_success_cases_median": 25.0,
+        "coarse_calls_success_cases_mean": 25.0,
+        "reconstructed_engine_s_all_cases": 5428.62,
+        "reconstructed_engine_s_feasible_cases": 3619.08,
+        "reconstructed_engine_s_success_cases_median": 201.06,
+        "mean_coarse_regret_db_success_cases": 0.0,
+        "max_coarse_regret_db_success_cases": 0.0
+      },
+      "fixed_early_stop": {
+        "coarse_screening_successes": 15,
+        "coarse_feasible_cases": 18,
+        "feasible_case_misses": 3,
+        "success_rate_on_feasible_cases": 0.8333333333333334,
+        "coarse_calls_all_cases": 258,
+        "coarse_calls_feasible_cases": 123,
+        "coarse_calls_success_cases_median": 4.0,
+        "coarse_calls_success_cases_mean": 5.2,
+        "reconstructed_engine_s_all_cases": 2074.72,
+        "reconstructed_engine_s_feasible_cases": 989.14,
+        "reconstructed_engine_s_success_cases_median": 32.16,
+        "mean_coarse_regret_db_success_cases": 2.8281037477784867,
+        "max_coarse_regret_db_success_cases": 10.013911813134015
+      },
+      "physics_prior": {
+        "coarse_screening_successes": 18,
+        "coarse_feasible_cases": 18,
+        "feasible_case_misses": 0,
+        "success_rate_on_feasible_cases": 1.0,
+        "coarse_calls_all_cases": 153,
+        "coarse_calls_feasible_cases": 18,
+        "coarse_calls_success_cases_median": 1.0,
+        "coarse_calls_success_cases_mean": 1.0,
+        "reconstructed_engine_s_all_cases": 1231.12,
+        "reconstructed_engine_s_feasible_cases": 144.91,
+        "reconstructed_engine_s_success_cases_median": 8.055,
+        "mean_coarse_regret_db_success_cases": 0.965285432741412,
+        "max_coarse_regret_db_success_cases": 4.742245915079032
+      },
+      "residual_gp": {
+        "coarse_screening_successes": 18,
+        "coarse_feasible_cases": 18,
+        "feasible_case_misses": 0,
+        "success_rate_on_feasible_cases": 1.0,
+        "coarse_calls_all_cases": 223,
+        "coarse_calls_feasible_cases": 88,
+        "coarse_calls_success_cases_median": 5.0,
+        "coarse_calls_success_cases_mean": 4.888888888888889,
+        "reconstructed_engine_s_all_cases": 1792.93,
+        "reconstructed_engine_s_feasible_cases": 706.88,
+        "reconstructed_engine_s_success_cases_median": 40.15,
+        "mean_coarse_regret_db_success_cases": 0.20677603190024463,
+        "max_coarse_regret_db_success_cases": 1.488502650661232
+      }
+    },
+    "holdout_model_metrics_all_targets": {
+      "prior": {
+        "samples": 567,
+        "mae_db": 0.8050324361395935,
+        "rmse_db": 1.1241673822404112,
+        "mean_signed_db": 0.3488300857990921,
+        "p95_abs_db": 2.172911012773699,
+        "max_abs_db": 6.43043379344477,
+        "worst_reflection_relative_error_pct": 9.02537868698365,
+        "true_pass": 47,
+        "true_fail": 500,
+        "false_pass": 14,
+        "false_fail": 6,
+        "sensitivity": 0.8867924528301887,
+        "specificity": 0.9727626459143969,
+        "classification_accuracy": 0.9647266313932981
+      },
+      "residual_gp": {
+        "samples": 567,
+        "mae_db": 0.24044416202148022,
+        "rmse_db": 0.35115663616765697,
+        "mean_signed_db": 0.015095736472093379,
+        "p95_abs_db": 0.7060317957149054,
+        "max_abs_db": 2.1480941144634507,
+        "worst_reflection_relative_error_pct": 2.7583869109707595,
+        "true_pass": 51,
+        "true_fail": 510,
+        "false_pass": 4,
+        "false_fail": 2,
+        "sensitivity": 0.9622641509433962,
+        "specificity": 0.9922178988326849,
+        "classification_accuracy": 0.9894179894179894
+      }
+    },
+    "cases": [
+      {
+        "target": {
+          "low_ghz": 2.0,
+          "high_ghz": 2.2,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 20.0,
+          "load_x_ohm": -10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 2,
+        "oracle_best_coarse_rl_db": 23.92223375912674,
+        "oracle_best_geometry": {
+          "length_mm": 18.0,
+          "width_mm": 3.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.7278257387004663,
+            "rmse_db": 0.9306817020442929,
+            "mean_signed_db": -0.2806418831898866,
+            "p95_abs_db": 1.973547156186596,
+            "max_abs_db": 2.087725184794021,
+            "worst_reflection_relative_error_pct": 8.541885050835962,
+            "true_pass": 2,
+            "true_fail": 18,
+            "false_pass": 1,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.9473684210526315,
+            "classification_accuracy": 0.9523809523809523
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.23033318042411974,
+            "rmse_db": 0.3068837355709095,
+            "mean_signed_db": -0.11932909013090882,
+            "p95_abs_db": 0.5468582658420065,
+            "max_abs_db": 0.6994989922990342,
+            "worst_reflection_relative_error_pct": 2.697660303443259,
+            "true_pass": 2,
+            "true_fail": 19,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 18.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 23.92223375912674,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              18
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.03,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 18.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 23.92223375912674,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              18
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.15,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 18.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 23.92223375912674,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.0,
+          "high_ghz": 2.2,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 20.0,
+          "load_x_ohm": 0.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 2,
+        "oracle_best_coarse_rl_db": 24.799425957670774,
+        "oracle_best_geometry": {
+          "length_mm": 12.0,
+          "width_mm": 3.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.9844870349566028,
+            "rmse_db": 1.1815991865705826,
+            "mean_signed_db": 0.059261534312181396,
+            "p95_abs_db": 2.1821181889571903,
+            "max_abs_db": 3.1078593190234223,
+            "worst_reflection_relative_error_pct": 11.265183311622645,
+            "true_pass": 2,
+            "true_fail": 19,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.21344668893785063,
+            "rmse_db": 0.2833945997923843,
+            "mean_signed_db": -0.08269756883185526,
+            "p95_abs_db": 0.46076909541364586,
+            "max_abs_db": 0.8019869446965693,
+            "worst_reflection_relative_error_pct": 2.49150088859642,
+            "true_pass": 2,
+            "true_fail": 19,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 24.799425957670774,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "coarse_calls": 9,
+            "reconstructed_engine_s": 72.42,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 24.799425957670774,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              9
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.02,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 4.15
+            },
+            "selected_worst_band_return_loss_db": 20.057180042591742,
+            "regret_to_best_coarse_db": 4.742245915079032
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              8
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.15,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 24.799425957670774,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.0,
+          "high_ghz": 2.2,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 20.0,
+          "load_x_ohm": 10.0
+        },
+        "coarse_feasible": false,
+        "passing_geometries": 0,
+        "oracle_best_coarse_rl_db": 14.797478341612285,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.5029596429998452,
+            "rmse_db": 0.5534660407835853,
+            "mean_signed_db": 0.14368553913759333,
+            "p95_abs_db": 1.0298770631813046,
+            "max_abs_db": 1.040520787850216,
+            "worst_reflection_relative_error_pct": 5.78044300173039,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.1518767261077841,
+            "rmse_db": 0.1829363605927315,
+            "mean_signed_db": 0.01578152718201231,
+            "p95_abs_db": 0.3451877606144267,
+            "max_abs_db": 0.3550746868333583,
+            "worst_reflection_relative_error_pct": 1.7460324710157293,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              4,
+              3,
+              2,
+              7,
+              8,
+              6,
+              9,
+              1,
+              11,
+              12,
+              5,
+              13,
+              10,
+              0,
+              16
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.63,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              3,
+              2,
+              7,
+              1,
+              6,
+              8,
+              9,
+              11,
+              5,
+              10,
+              13
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.61,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.0,
+          "high_ghz": 2.2,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 25.0,
+          "load_x_ohm": -10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 3,
+        "oracle_best_coarse_rl_db": 23.714294642839494,
+        "oracle_best_geometry": {
+          "length_mm": 18.0,
+          "width_mm": 3.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.7178180654955187,
+            "rmse_db": 1.015426367055893,
+            "mean_signed_db": -0.22049877416304026,
+            "p95_abs_db": 2.144556590723358,
+            "max_abs_db": 2.741073467895294,
+            "worst_reflection_relative_error_pct": 8.416947015856021,
+            "true_pass": 2,
+            "true_fail": 17,
+            "false_pass": 1,
+            "false_fail": 1,
+            "sensitivity": 0.6666666666666666,
+            "specificity": 0.9444444444444444,
+            "classification_accuracy": 0.9047619047619048
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.23491559590771788,
+            "rmse_db": 0.37978731252007186,
+            "mean_signed_db": -0.0906898101071488,
+            "p95_abs_db": 0.9146011668222727,
+            "max_abs_db": 0.9685222615610023,
+            "worst_reflection_relative_error_pct": 2.7416068536153153,
+            "true_pass": 3,
+            "true_fail": 18,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 18.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 23.714294642839494,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              17
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.02,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 18.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 23.714294642839494,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              17
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.14,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 18.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 23.714294642839494,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.0,
+          "high_ghz": 2.2,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 25.0,
+          "load_x_ohm": 0.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 6,
+        "oracle_best_coarse_rl_db": 29.51910823883875,
+        "oracle_best_geometry": {
+          "length_mm": 12.0,
+          "width_mm": 3.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 1.0543452732173395,
+            "rmse_db": 1.3970867082330733,
+            "mean_signed_db": -0.007807990743061192,
+            "p95_abs_db": 2.422949569554035,
+            "max_abs_db": 4.29800407021656,
+            "worst_reflection_relative_error_pct": 12.73579935468166,
+            "true_pass": 4,
+            "true_fail": 16,
+            "false_pass": 0,
+            "false_fail": 1,
+            "sensitivity": 0.8,
+            "specificity": 1.0,
+            "classification_accuracy": 0.9523809523809523
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.23821647749134345,
+            "rmse_db": 0.2982961024964457,
+            "mean_signed_db": -0.05736641503188326,
+            "p95_abs_db": 0.5844423991971119,
+            "max_abs_db": 0.65721865950362,
+            "worst_reflection_relative_error_pct": 2.7586279394287394,
+            "true_pass": 5,
+            "true_fail": 16,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 29.51910823883875,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "coarse_calls": 4,
+            "reconstructed_engine_s": 32.16,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 19.505196425704735,
+            "regret_to_best_coarse_db": 10.013911813134015
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              7
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.07,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 29.51910823883875,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              7
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.19,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 29.51910823883875,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.0,
+          "high_ghz": 2.2,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 25.0,
+          "load_x_ohm": 10.0
+        },
+        "coarse_feasible": false,
+        "passing_geometries": 0,
+        "oracle_best_coarse_rl_db": 17.319458549187065,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.5791531183701133,
+            "rmse_db": 0.6481720504292987,
+            "mean_signed_db": 0.22704141656603113,
+            "p95_abs_db": 0.8832493537107311,
+            "max_abs_db": 1.5299566361793406,
+            "worst_reflection_relative_error_pct": 6.648111920998594,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.1774276103023697,
+            "rmse_db": 0.213474554974802,
+            "mean_signed_db": 0.038622012166633655,
+            "p95_abs_db": 0.40668171429707467,
+            "max_abs_db": 0.4782445806022988,
+            "worst_reflection_relative_error_pct": 2.0323166382594366,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              3,
+              2,
+              4,
+              7,
+              1,
+              6,
+              8,
+              11,
+              5,
+              0,
+              10,
+              12,
+              9,
+              15,
+              16
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.69,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              2,
+              3,
+              1,
+              6,
+              7,
+              5,
+              11,
+              8,
+              10,
+              15,
+              9
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.67,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.0,
+          "high_ghz": 2.2,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 35.0,
+          "load_x_ohm": -10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 4,
+        "oracle_best_coarse_rl_db": 23.529589382477567,
+        "oracle_best_geometry": {
+          "length_mm": 21.0,
+          "width_mm": 2.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.6366976915809952,
+            "rmse_db": 0.9609701416180876,
+            "mean_signed_db": -0.007011186343350216,
+            "p95_abs_db": 2.449725968873228,
+            "max_abs_db": 2.8626257826180677,
+            "worst_reflection_relative_error_pct": 7.728378071496153,
+            "true_pass": 4,
+            "true_fail": 17,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.3106682196013332,
+            "rmse_db": 0.6167355764823595,
+            "mean_signed_db": -0.14401315487955396,
+            "p95_abs_db": 1.4867236677769675,
+            "max_abs_db": 2.1480941144634507,
+            "worst_reflection_relative_error_pct": 3.7836926285326165,
+            "true_pass": 4,
+            "true_fail": 17,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 21.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 23.529589382477567,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              21
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 21.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 22.041086731816335,
+            "regret_to_best_coarse_db": 1.488502650661232
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              21
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.18,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 21.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 22.041086731816335,
+            "regret_to_best_coarse_db": 1.488502650661232
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.0,
+          "high_ghz": 2.2,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 35.0,
+          "load_x_ohm": 0.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 8,
+        "oracle_best_coarse_rl_db": 25.733387550039485,
+        "oracle_best_geometry": {
+          "length_mm": 12.0,
+          "width_mm": 2.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 1.3924766650249059,
+            "rmse_db": 1.8977561495009614,
+            "mean_signed_db": 0.7933792630783468,
+            "p95_abs_db": 4.237220956196268,
+            "max_abs_db": 4.927284967408482,
+            "worst_reflection_relative_error_pct": 15.349249045839134,
+            "true_pass": 7,
+            "true_fail": 13,
+            "false_pass": 1,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.9285714285714286,
+            "classification_accuracy": 0.9523809523809523
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.33724242326152304,
+            "rmse_db": 0.452602144208342,
+            "mean_signed_db": 0.07256527995412598,
+            "p95_abs_db": 0.8160982386585509,
+            "max_abs_db": 1.2472337958864372,
+            "worst_reflection_relative_error_pct": 3.809445015241452,
+            "true_pass": 7,
+            "true_fail": 13,
+            "false_pass": 1,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.9285714285714286,
+            "classification_accuracy": 0.9523809523809523
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 25.733387550039485,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.02,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 20.70552027293987,
+            "regret_to_best_coarse_db": 5.027867277099613
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              6
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.1,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 22.70639027235851,
+            "regret_to_best_coarse_db": 3.026997277680973
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              10
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.15,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 25.25688344411856,
+            "regret_to_best_coarse_db": 0.47650410592092385
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.0,
+          "high_ghz": 2.2,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 35.0,
+          "load_x_ohm": 10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 2,
+        "oracle_best_coarse_rl_db": 19.953684920740404,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 2.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.6273199891148885,
+            "rmse_db": 0.7353818584010137,
+            "mean_signed_db": 0.5608711633424475,
+            "p95_abs_db": 1.1461488081697908,
+            "max_abs_db": 1.3631483197913106,
+            "worst_reflection_relative_error_pct": 6.899296129935525,
+            "true_pass": 1,
+            "true_fail": 20,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.2070597020702365,
+            "rmse_db": 0.28866964457331873,
+            "mean_signed_db": 0.09799663589911531,
+            "p95_abs_db": 0.5862526783098119,
+            "max_abs_db": 0.8577565022397842,
+            "worst_reflection_relative_error_pct": 2.341832312936651,
+            "true_pass": 1,
+            "true_fail": 20,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 19.953684920740404,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.02,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 19.09206091664085,
+            "regret_to_best_coarse_db": 0.8616240040995535
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              1
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.08,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 19.953684920740404,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              1
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.2,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 19.953684920740404,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.34,
+          "high_ghz": 2.54,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 20.0,
+          "load_x_ohm": -10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 2,
+        "oracle_best_coarse_rl_db": 20.724491735354228,
+        "oracle_best_geometry": {
+          "length_mm": 15.0,
+          "width_mm": 3.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 1.0854035467043508,
+            "rmse_db": 1.3765281646877439,
+            "mean_signed_db": 0.28543576154169964,
+            "p95_abs_db": 1.651066293143419,
+            "max_abs_db": 4.404433454422737,
+            "worst_reflection_relative_error_pct": 11.87023734194104,
+            "true_pass": 1,
+            "true_fail": 20,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.24864416393124836,
+            "rmse_db": 0.3446401030109308,
+            "mean_signed_db": -0.07122479387354798,
+            "p95_abs_db": 0.8605090846788848,
+            "max_abs_db": 0.9012267121975768,
+            "worst_reflection_relative_error_pct": 2.910138704635448,
+            "true_pass": 1,
+            "true_fail": 20,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 20.724491735354228,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "coarse_calls": 13,
+            "reconstructed_engine_s": 104.54,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 19.234197112826617,
+            "regret_to_best_coarse_db": 1.4902946225276104
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              13
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.03,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 20.724491735354228,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              13
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.15,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 20.724491735354228,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.34,
+          "high_ghz": 2.54,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 20.0,
+          "load_x_ohm": 0.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 2,
+        "oracle_best_coarse_rl_db": 23.430554395083533,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 4.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.8716027603723552,
+            "rmse_db": 1.0463746879271347,
+            "mean_signed_db": 0.2027877855024077,
+            "p95_abs_db": 1.6460916477738756,
+            "max_abs_db": 2.8899429894892954,
+            "worst_reflection_relative_error_pct": 10.189411739794332,
+            "true_pass": 1,
+            "true_fail": 20,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.2033394473285681,
+            "rmse_db": 0.24991438172853767,
+            "mean_signed_db": -0.0008205691807813645,
+            "p95_abs_db": 0.45979322586817784,
+            "max_abs_db": 0.4777589880029893,
+            "worst_reflection_relative_error_pct": 2.341452139315048,
+            "true_pass": 1,
+            "true_fail": 20,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 4.15
+            },
+            "selected_worst_band_return_loss_db": 23.430554395083533,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "coarse_calls": 4,
+            "reconstructed_engine_s": 32.16,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 22.270807898760964,
+            "regret_to_best_coarse_db": 1.159746496322569
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              4
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.05,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 4.15
+            },
+            "selected_worst_band_return_loss_db": 23.430554395083533,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              3
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.14,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 22.270807898760964,
+            "regret_to_best_coarse_db": 1.159746496322569
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.34,
+          "high_ghz": 2.54,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 20.0,
+          "load_x_ohm": 10.0
+        },
+        "coarse_feasible": false,
+        "passing_geometries": 0,
+        "oracle_best_coarse_rl_db": 11.686487277303737,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.43941252808658454,
+            "rmse_db": 0.4725261122804594,
+            "mean_signed_db": 0.3643996883234326,
+            "p95_abs_db": 0.6483353976956776,
+            "max_abs_db": 0.6944211003685066,
+            "worst_reflection_relative_error_pct": 4.9348456032612305,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.15492550118447732,
+            "rmse_db": 0.19425487275352193,
+            "mean_signed_db": 0.036671776377183066,
+            "p95_abs_db": 0.3421330989111091,
+            "max_abs_db": 0.4826040985753526,
+            "worst_reflection_relative_error_pct": 1.7735386387595728,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              3,
+              2,
+              4,
+              1,
+              6,
+              7,
+              8,
+              0,
+              5,
+              11,
+              10,
+              9,
+              15,
+              12,
+              16
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.69,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              2,
+              3,
+              1,
+              6,
+              7,
+              5,
+              8,
+              10,
+              11,
+              15,
+              9
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.67,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.34,
+          "high_ghz": 2.54,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 25.0,
+          "load_x_ohm": -10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 2,
+        "oracle_best_coarse_rl_db": 26.199507632052942,
+        "oracle_best_geometry": {
+          "length_mm": 15.0,
+          "width_mm": 3.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.8452345875169397,
+            "rmse_db": 1.0736760971010897,
+            "mean_signed_db": 0.07297355788237019,
+            "p95_abs_db": 2.2252816397753428,
+            "max_abs_db": 2.3601835316680244,
+            "worst_reflection_relative_error_pct": 9.70838163053519,
+            "true_pass": 1,
+            "true_fail": 18,
+            "false_pass": 2,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.9,
+            "classification_accuracy": 0.9047619047619048
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.28720048202616544,
+            "rmse_db": 0.35019873084395053,
+            "mean_signed_db": -0.06423917878866549,
+            "p95_abs_db": 0.6224569661374062,
+            "max_abs_db": 0.7088315686074225,
+            "worst_reflection_relative_error_pct": 3.31993985552495,
+            "true_pass": 1,
+            "true_fail": 20,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 26.199507632052942,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "coarse_calls": 12,
+            "reconstructed_engine_s": 96.53,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 20.56525288750354,
+            "regret_to_best_coarse_db": 5.634254744549402
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              12
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.01,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 26.199507632052942,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0
+            ],
+            "coarse_calls": 4,
+            "reconstructed_engine_s": 32.12,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 26.199507632052942,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.34,
+          "high_ghz": 2.54,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 25.0,
+          "load_x_ohm": 0.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 3,
+        "oracle_best_coarse_rl_db": 26.02833620695169,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 1.1956639204494928,
+            "rmse_db": 1.737677163739015,
+            "mean_signed_db": 0.4784842126003549,
+            "p95_abs_db": 4.019407166264411,
+            "max_abs_db": 5.448733118139074,
+            "worst_reflection_relative_error_pct": 13.397787051757076,
+            "true_pass": 2,
+            "true_fail": 17,
+            "false_pass": 1,
+            "false_fail": 1,
+            "sensitivity": 0.6666666666666666,
+            "specificity": 0.9444444444444444,
+            "classification_accuracy": 0.9047619047619048
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.24425886779292907,
+            "rmse_db": 0.2919054148915028,
+            "mean_signed_db": 0.004336191048775066,
+            "p95_abs_db": 0.5598038277929636,
+            "max_abs_db": 0.6160824220149781,
+            "worst_reflection_relative_error_pct": 2.801873273955652,
+            "true_pass": 2,
+            "true_fail": 18,
+            "false_pass": 0,
+            "false_fail": 1,
+            "sensitivity": 0.6666666666666666,
+            "specificity": 1.0,
+            "classification_accuracy": 0.9523809523809523
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 26.02833620695169,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2
+            ],
+            "coarse_calls": 3,
+            "reconstructed_engine_s": 24.14,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 26.02833620695169,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              3
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.02,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 23.5401633875792,
+            "regret_to_best_coarse_db": 2.4881728193724904
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              2
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.16,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 26.02833620695169,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.34,
+          "high_ghz": 2.54,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 25.0,
+          "load_x_ohm": 10.0
+        },
+        "coarse_feasible": false,
+        "passing_geometries": 0,
+        "oracle_best_coarse_rl_db": 13.705369576251554,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.4983918626739535,
+            "rmse_db": 0.5460099958507373,
+            "mean_signed_db": 0.435594984156988,
+            "p95_abs_db": 0.8093242818326694,
+            "max_abs_db": 0.9566627302955393,
+            "worst_reflection_relative_error_pct": 5.562122799630757,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.17304805891530597,
+            "rmse_db": 0.22035075343706653,
+            "mean_signed_db": 0.05406898230042061,
+            "p95_abs_db": 0.3805332198175755,
+            "max_abs_db": 0.5823774677401126,
+            "worst_reflection_relative_error_pct": 1.9751602928005139,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              2,
+              3,
+              1,
+              6,
+              4,
+              0,
+              5,
+              7,
+              10,
+              11,
+              15,
+              8,
+              20,
+              12,
+              16
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.69,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              2,
+              1,
+              3,
+              6,
+              5,
+              7,
+              10,
+              11,
+              15,
+              8,
+              20
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.67,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.34,
+          "high_ghz": 2.54,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 35.0,
+          "load_x_ohm": -10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 6,
+        "oracle_best_coarse_rl_db": 22.34623106882693,
+        "oracle_best_geometry": {
+          "length_mm": 15.0,
+          "width_mm": 2.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.8199072053278527,
+            "rmse_db": 1.190558421006118,
+            "mean_signed_db": 0.20213010711215232,
+            "p95_abs_db": 2.636339108238033,
+            "max_abs_db": 3.0587613080818237,
+            "worst_reflection_relative_error_pct": 9.35427062675982,
+            "true_pass": 5,
+            "true_fail": 14,
+            "false_pass": 1,
+            "false_fail": 1,
+            "sensitivity": 0.8333333333333334,
+            "specificity": 0.9333333333333333,
+            "classification_accuracy": 0.9047619047619048
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.39351720336959445,
+            "rmse_db": 0.6359388042939426,
+            "mean_signed_db": 0.07953548282922786,
+            "p95_abs_db": 1.5164216770004693,
+            "max_abs_db": 1.722389513601442,
+            "worst_reflection_relative_error_pct": 4.421600691123348,
+            "true_pass": 6,
+            "true_fail": 14,
+            "false_pass": 1,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.9333333333333333,
+            "classification_accuracy": 0.9523809523809523
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 22.34623106882693,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "coarse_calls": 6,
+            "reconstructed_engine_s": 48.22,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 18.293288275948093,
+            "regret_to_best_coarse_db": 4.052942792878838
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              16
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 18.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 21.749015747527253,
+            "regret_to_best_coarse_db": 0.5972153212996787
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              16
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.18,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 18.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 21.749015747527253,
+            "regret_to_best_coarse_db": 0.5972153212996787
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.34,
+          "high_ghz": 2.54,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 35.0,
+          "load_x_ohm": 0.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 5,
+        "oracle_best_coarse_rl_db": 25.32196897096074,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 2.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 1.2306434331699463,
+            "rmse_db": 1.8667433237038433,
+            "mean_signed_db": 1.0081828498106291,
+            "p95_abs_db": 2.7428235553214293,
+            "max_abs_db": 6.43043379344477,
+            "worst_reflection_relative_error_pct": 12.480167026368132,
+            "true_pass": 4,
+            "true_fail": 15,
+            "false_pass": 2,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.8823529411764706,
+            "classification_accuracy": 0.9047619047619048
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.3089407902467078,
+            "rmse_db": 0.43770169034304035,
+            "mean_signed_db": 0.1330913416395756,
+            "p95_abs_db": 0.949921620425723,
+            "max_abs_db": 1.281706737096851,
+            "worst_reflection_relative_error_pct": 3.4598207751541423,
+            "true_pass": 4,
+            "true_fail": 17,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 25.32196897096074,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.02,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 24.49704345768669,
+            "regret_to_best_coarse_db": 0.8249255132740494
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              1
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.08,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 25.32196897096074,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              1
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.2,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 25.32196897096074,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.34,
+          "high_ghz": 2.54,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 35.0,
+          "load_x_ohm": 10.0
+        },
+        "coarse_feasible": false,
+        "passing_geometries": 0,
+        "oracle_best_coarse_rl_db": 17.28101658434488,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 2.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.5859368144587682,
+            "rmse_db": 0.7056246275989487,
+            "mean_signed_db": 0.5727818536756712,
+            "p95_abs_db": 1.159314561449678,
+            "max_abs_db": 1.1774975406407595,
+            "worst_reflection_relative_error_pct": 6.428355005027571,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.1912264296896744,
+            "rmse_db": 0.2798084659373036,
+            "mean_signed_db": 0.09523587221610416,
+            "p95_abs_db": 0.6489166368207648,
+            "max_abs_db": 0.8156185681987616,
+            "worst_reflection_relative_error_pct": 2.1609822032185373,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              1,
+              0,
+              5,
+              2,
+              10,
+              6,
+              15,
+              20,
+              3,
+              11,
+              7,
+              16,
+              4,
+              21,
+              12
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.72,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              1,
+              5,
+              2,
+              10,
+              6,
+              15,
+              20,
+              3,
+              11,
+              7,
+              16
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.7,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.68,
+          "high_ghz": 2.88,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 20.0,
+          "load_x_ohm": -10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 2,
+        "oracle_best_coarse_rl_db": 21.85913909688255,
+        "oracle_best_geometry": {
+          "length_mm": 12.0,
+          "width_mm": 3.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 1.2123692296159532,
+            "rmse_db": 1.6243919578651251,
+            "mean_signed_db": 0.6107420703215516,
+            "p95_abs_db": 1.8583680469271115,
+            "max_abs_db": 5.772257118157931,
+            "worst_reflection_relative_error_pct": 12.86310236446553,
+            "true_pass": 2,
+            "true_fail": 18,
+            "false_pass": 1,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.9473684210526315,
+            "classification_accuracy": 0.9523809523809523
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.2849281740364801,
+            "rmse_db": 0.3734422515740995,
+            "mean_signed_db": -0.08163352120104057,
+            "p95_abs_db": 0.734103807361187,
+            "max_abs_db": 0.9279690940481338,
+            "worst_reflection_relative_error_pct": 3.3259480166353326,
+            "true_pass": 2,
+            "true_fail": 19,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 21.85913909688255,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "coarse_calls": 8,
+            "reconstructed_engine_s": 64.39,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 19.247790524607428,
+            "regret_to_best_coarse_db": 2.611348572275123
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              8
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.03,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 21.85913909688255,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              8
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.15,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.65
+            },
+            "selected_worst_band_return_loss_db": 21.85913909688255,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.68,
+          "high_ghz": 2.88,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 20.0,
+          "load_x_ohm": 0.0
+        },
+        "coarse_feasible": false,
+        "passing_geometries": 0,
+        "oracle_best_coarse_rl_db": 16.328399130112075,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.6611195907508606,
+            "rmse_db": 0.7396012597242256,
+            "mean_signed_db": 0.5411312123329746,
+            "p95_abs_db": 1.05813242681349,
+            "max_abs_db": 1.6079131270250322,
+            "worst_reflection_relative_error_pct": 7.318418420759267,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.18906239874052197,
+            "rmse_db": 0.23822168723072637,
+            "mean_signed_db": 0.027881649724876473,
+            "p95_abs_db": 0.418594188953886,
+            "max_abs_db": 0.5446842374685508,
+            "worst_reflection_relative_error_pct": 2.1655498219095253,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              3,
+              4,
+              2,
+              7,
+              1,
+              6,
+              8,
+              11,
+              9,
+              5,
+              0,
+              12,
+              10,
+              15,
+              16
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.69,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              3,
+              2,
+              1,
+              6,
+              7,
+              8,
+              5,
+              11,
+              9,
+              10,
+              15
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.67,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.68,
+          "high_ghz": 2.88,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 20.0,
+          "load_x_ohm": 10.0
+        },
+        "coarse_feasible": false,
+        "passing_geometries": 0,
+        "oracle_best_coarse_rl_db": 9.600202970250164,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 2.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.42462557043522803,
+            "rmse_db": 0.4730179710136645,
+            "mean_signed_db": 0.42462557043522803,
+            "p95_abs_db": 0.7075908177959169,
+            "max_abs_db": 0.7666498917856899,
+            "worst_reflection_relative_error_pct": 4.743640797958586,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.13931756678290302,
+            "rmse_db": 0.17835167373131214,
+            "mean_signed_db": 0.03715927582729817,
+            "p95_abs_db": 0.34662496033921375,
+            "max_abs_db": 0.4450237392913081,
+            "worst_reflection_relative_error_pct": 1.5936357165213362,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              2,
+              1,
+              3,
+              4,
+              0,
+              6,
+              5,
+              7,
+              10,
+              11,
+              15,
+              8,
+              20,
+              16,
+              12
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.69,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              2,
+              1,
+              3,
+              5,
+              6,
+              10,
+              7,
+              15,
+              11,
+              20,
+              8
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.67,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.68,
+          "high_ghz": 2.88,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 25.0,
+          "load_x_ohm": -10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 3,
+        "oracle_best_coarse_rl_db": 28.764620202359353,
+        "oracle_best_geometry": {
+          "length_mm": 12.0,
+          "width_mm": 3.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 1.0507441480960562,
+            "rmse_db": 1.2662983450738519,
+            "mean_signed_db": 0.13598555949645372,
+            "p95_abs_db": 2.286355352549908,
+            "max_abs_db": 3.3523911160733704,
+            "worst_reflection_relative_error_pct": 12.416463835811136,
+            "true_pass": 2,
+            "true_fail": 18,
+            "false_pass": 0,
+            "false_fail": 1,
+            "sensitivity": 0.6666666666666666,
+            "specificity": 1.0,
+            "classification_accuracy": 0.9523809523809523
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.3301359260023884,
+            "rmse_db": 0.38784801589608286,
+            "mean_signed_db": -0.05113674647975747,
+            "p95_abs_db": 0.6703018579216682,
+            "max_abs_db": 0.6913285023942137,
+            "worst_reflection_relative_error_pct": 3.815781206430955,
+            "true_pass": 2,
+            "true_fail": 18,
+            "false_pass": 0,
+            "false_fail": 1,
+            "sensitivity": 0.6666666666666666,
+            "specificity": 1.0,
+            "classification_accuracy": 0.9523809523809523
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 28.764620202359353,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "coarse_calls": 7,
+            "reconstructed_engine_s": 56.32,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 19.851584514089513,
+            "regret_to_best_coarse_db": 8.91303568826984
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              7
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.07,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 28.764620202359353,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              7
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.19,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 28.764620202359353,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.68,
+          "high_ghz": 2.88,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 25.0,
+          "load_x_ohm": 0.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 2,
+        "oracle_best_coarse_rl_db": 19.952051360994613,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 3.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.7977843366399892,
+            "rmse_db": 0.9479551869825371,
+            "mean_signed_db": 0.6614634371206366,
+            "p95_abs_db": 1.7933687418593145,
+            "max_abs_db": 2.1514276016788934,
+            "worst_reflection_relative_error_pct": 8.714261014680115,
+            "true_pass": 1,
+            "true_fail": 18,
+            "false_pass": 1,
+            "false_fail": 1,
+            "sensitivity": 0.5,
+            "specificity": 0.9473684210526315,
+            "classification_accuracy": 0.9047619047619048
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.2262499913591357,
+            "rmse_db": 0.2801501406842251,
+            "mean_signed_db": 0.058121059368039706,
+            "p95_abs_db": 0.48586970261349904,
+            "max_abs_db": 0.6809579105930919,
+            "worst_reflection_relative_error_pct": 2.5815446698222506,
+            "true_pass": 2,
+            "true_fail": 19,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 19.952051360994613,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1
+            ],
+            "coarse_calls": 2,
+            "reconstructed_engine_s": 16.1,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 18.292654995857006,
+            "regret_to_best_coarse_db": 1.6593963651376065
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              2
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.04,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 19.952051360994613,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              2
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.16,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 3.15
+            },
+            "selected_worst_band_return_loss_db": 19.952051360994613,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.68,
+          "high_ghz": 2.88,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 25.0,
+          "load_x_ohm": 10.0
+        },
+        "coarse_feasible": false,
+        "passing_geometries": 0,
+        "oracle_best_coarse_rl_db": 11.72187078083252,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 2.65
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.4553747025906554,
+            "rmse_db": 0.5301094810074631,
+            "mean_signed_db": 0.4543718996273251,
+            "p95_abs_db": 0.8135875333643181,
+            "max_abs_db": 0.8711746937314775,
+            "worst_reflection_relative_error_pct": 5.061290402757341,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.15289920539097904,
+            "rmse_db": 0.19954850039293004,
+            "mean_signed_db": 0.04956508113335608,
+            "p95_abs_db": 0.4229479268621663,
+            "max_abs_db": 0.5131054168113902,
+            "worst_reflection_relative_error_pct": 1.7452144585378484,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              1,
+              2,
+              0,
+              3,
+              5,
+              6,
+              10,
+              4,
+              7,
+              15,
+              11,
+              20,
+              8,
+              16,
+              12
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.69,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              1,
+              2,
+              5,
+              3,
+              6,
+              10,
+              20,
+              7,
+              15,
+              11,
+              16
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.7,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.68,
+          "high_ghz": 2.88,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 35.0,
+          "load_x_ohm": -10.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 4,
+        "oracle_best_coarse_rl_db": 22.112313009377914,
+        "oracle_best_geometry": {
+          "length_mm": 15.0,
+          "width_mm": 2.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.9136889536011947,
+            "rmse_db": 1.2935427182644967,
+            "mean_signed_db": 0.38570584821643855,
+            "p95_abs_db": 2.8361445997982884,
+            "max_abs_db": 2.976101605128818,
+            "worst_reflection_relative_error_pct": 10.157326265477181,
+            "true_pass": 4,
+            "true_fail": 15,
+            "false_pass": 2,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.8823529411764706,
+            "classification_accuracy": 0.9047619047619048
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.4154067900355073,
+            "rmse_db": 0.5516969781442924,
+            "mean_signed_db": 0.1435511054674899,
+            "p95_abs_db": 1.2196364531361947,
+            "max_abs_db": 1.241064346236369,
+            "worst_reflection_relative_error_pct": 4.645445509347669,
+            "true_pass": 4,
+            "true_fail": 15,
+            "false_pass": 2,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.8823529411764706,
+            "classification_accuracy": 0.9047619047619048
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 22.112313009377914,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "coarse_calls": 6,
+            "reconstructed_engine_s": 48.22,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 12.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 21.940104682268835,
+            "regret_to_best_coarse_db": 0.17220832710907885
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              11
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 21.462767482268042,
+            "regret_to_best_coarse_db": 0.649545527109872
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              10
+            ],
+            "coarse_calls": 5,
+            "reconstructed_engine_s": 40.15,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 15.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 22.112313009377914,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.68,
+          "high_ghz": 2.88,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 35.0,
+          "load_x_ohm": 0.0
+        },
+        "coarse_feasible": true,
+        "passing_geometries": 3,
+        "oracle_best_coarse_rl_db": 25.550698326771183,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 2.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.9106831600945907,
+            "rmse_db": 1.3076293256328797,
+            "mean_signed_db": 0.8474769337124638,
+            "p95_abs_db": 1.8589371414002187,
+            "max_abs_db": 4.057108956584983,
+            "worst_reflection_relative_error_pct": 9.465876446563785,
+            "true_pass": 2,
+            "true_fail": 18,
+            "false_pass": 1,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.9473684210526315,
+            "classification_accuracy": 0.9523809523809523
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.27708112074378793,
+            "rmse_db": 0.40425717987842585,
+            "mean_signed_db": 0.14578848189929167,
+            "p95_abs_db": 0.9388887685701306,
+            "max_abs_db": 1.1563648742417776,
+            "worst_reflection_relative_error_pct": 3.1018099160393464,
+            "true_pass": 2,
+            "true_fail": 19,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 25.550698326771183,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.02,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 25.550698326771183,
+            "regret_to_best_coarse_db": 0.0
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              1
+            ],
+            "coarse_calls": 1,
+            "reconstructed_engine_s": 8.08,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.65
+            },
+            "selected_worst_band_return_loss_db": 21.168240048629045,
+            "regret_to_best_coarse_db": 4.382458278142138
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0
+            ],
+            "coarse_calls": 4,
+            "reconstructed_engine_s": 32.12,
+            "screening_met": true,
+            "selected_geometry": {
+              "length_mm": 9.0,
+              "width_mm": 2.15
+            },
+            "selected_worst_band_return_loss_db": 25.550698326771183,
+            "regret_to_best_coarse_db": 0.0
+          }
+        }
+      },
+      {
+        "target": {
+          "low_ghz": 2.68,
+          "high_ghz": 2.88,
+          "return_loss_db": 18.0,
+          "load_r_ohm": 35.0,
+          "load_x_ohm": 10.0
+        },
+        "coarse_feasible": false,
+        "passing_geometries": 0,
+        "oracle_best_coarse_rl_db": 15.329637532301659,
+        "oracle_best_geometry": {
+          "length_mm": 9.0,
+          "width_mm": 2.15
+        },
+        "holdout_prediction_metrics": {
+          "prior": {
+            "samples": 21,
+            "mae_db": 0.514206205723576,
+            "rmse_db": 0.651643999928226,
+            "mean_signed_db": 0.46585990270944627,
+            "p95_abs_db": 1.1393059275665287,
+            "max_abs_db": 1.17509972386223,
+            "worst_reflection_relative_error_pct": 5.653973272014374,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          },
+          "residual_gp": {
+            "samples": 21,
+            "mae_db": 0.17062363289931376,
+            "rmse_db": 0.24474978348048068,
+            "mean_signed_db": 0.08076397821813863,
+            "p95_abs_db": 0.6021486521873776,
+            "max_abs_db": 0.6602556757690472,
+            "worst_reflection_relative_error_pct": 1.9342956554094088,
+            "true_pass": 0,
+            "true_fail": 21,
+            "false_pass": 0,
+            "false_fail": 0,
+            "sensitivity": null,
+            "specificity": 1.0,
+            "classification_accuracy": 1.0
+          }
+        },
+        "methods": {
+          "exhaustive_oracle": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "coarse_calls": 25,
+            "reconstructed_engine_s": 201.06,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "fixed_early_stop": {
+            "attempt_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.62,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "physics_prior": {
+            "attempt_indices": [
+              0,
+              1,
+              5,
+              10,
+              2,
+              15,
+              6,
+              20,
+              11,
+              3,
+              7,
+              16,
+              21,
+              4,
+              12
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.72,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          },
+          "residual_gp": {
+            "attempt_indices": [
+              12,
+              4,
+              24,
+              0,
+              1,
+              5,
+              10,
+              20,
+              2,
+              15,
+              6,
+              11,
+              3,
+              21,
+              16
+            ],
+            "coarse_calls": 15,
+            "reconstructed_engine_s": 120.69,
+            "screening_met": false,
+            "selected_geometry": null,
+            "selected_worst_band_return_loss_db": null,
+            "regret_to_best_coarse_db": null
+          }
+        }
+      }
+    ]
+  }
+}

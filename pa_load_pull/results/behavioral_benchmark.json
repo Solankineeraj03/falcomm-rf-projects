@@ -1,0 +1,1631 @@
+{
+  "cases": [
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 5.590750020928681,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 5.295917042531073,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 1.83,
+        "input_power_dbm": 7.0,
+        "supply_v": 3.1
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.3418749226257205,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 6.923416978679597,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 10.682750027626753,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 1.83,
+        "input_power_dbm": 7.0,
+        "supply_v": 4.25
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.1477910233661532,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 5.277625052258372,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 7.470165961422026,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 1.83,
+        "input_power_dbm": 7.0,
+        "supply_v": 4.9
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.3241669880226254,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 5.268125096336007,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 4.665083019062877,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 1.83,
+        "input_power_dbm": 9.999999999999998,
+        "supply_v": 3.1
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.0858750687912107,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1867,
+        "elapsed_ms": 5.511792027391493,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.19960335841155735,
+            "gamma_real": 0.17575186645785928,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 7.520559788595547,
+            "output_power_dbm": 17.520559788595545,
+            "pae_pct": 24.365969994990337
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 8.255332941189408,
+        "failed_points": 0,
+        "pae_gap_pp": 0.2647228663540524,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.1403070564404214,
+            "gamma_real": 0.16470998905151252,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 7.4815523801278605,
+            "output_power_dbm": 17.48155238012786,
+            "pae_pct": 24.101247128636285
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 1.83,
+        "input_power_dbm": 9.999999999999998,
+        "supply_v": 4.25
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.007791005074978,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.19960335841155735,
+            "gamma_real": 0.17575186645785928,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 7.520559788595547,
+            "output_power_dbm": 17.520559788595545,
+            "pae_pct": 24.365969994990337
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1582,
+        "elapsed_ms": 5.004166043363512,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.2185870882895871,
+            "gamma_real": 0.2346116748953302,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 8.34130671721663,
+            "output_power_dbm": 18.34130671721663,
+            "pae_pct": 25.07472812204189
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 5.991667043417692,
+        "failed_points": 0,
+        "pae_gap_pp": 0.23534072294595632,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.15072825289047548,
+            "gamma_real": 0.23895720093948455,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 8.306377525636039,
+            "output_power_dbm": 18.306377525636037,
+            "pae_pct": 24.839387399095934
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 1.83,
+        "input_power_dbm": 9.999999999999998,
+        "supply_v": 4.9
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.11016698833555,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.2185870882895871,
+            "gamma_real": 0.2346116748953302,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 8.34130671721663,
+            "output_power_dbm": 18.34130671721663,
+            "pae_pct": 25.07472812204189
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2001,
+        "elapsed_ms": 4.953958094120026,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.10996110659714542,
+            "gamma_real": -0.061691056245378906,
+            "input_power_dbm": 13.0,
+            "supply_v": 3.1
+          },
+          "simulation": {
+            "gain_db": 4.142268836396234,
+            "output_power_dbm": 17.142268836396234,
+            "pae_pct": 20.470740414887757
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 4.057249985635281,
+        "failed_points": 0,
+        "pae_gap_pp": 0.05920783753212433,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.11294150468167613,
+            "gamma_real": -0.032658692883312045,
+            "input_power_dbm": 13.0,
+            "supply_v": 3.1
+          },
+          "simulation": {
+            "gain_db": 4.134540326453987,
+            "output_power_dbm": 17.134540326453987,
+            "pae_pct": 20.411532577355633
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 1.83,
+        "input_power_dbm": 13.0,
+        "supply_v": 3.1
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.87220801692456,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.10996110659714542,
+            "gamma_real": -0.061691056245378906,
+            "input_power_dbm": 13.0,
+            "supply_v": 3.1
+          },
+          "simulation": {
+            "gain_db": 4.142268836396234,
+            "output_power_dbm": 17.142268836396234,
+            "pae_pct": 20.470740414887757
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1340,
+        "elapsed_ms": 4.586166935041547,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.15347406389008916,
+            "gamma_real": 0.060002827069088924,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 5.966855757828572,
+            "output_power_dbm": 18.966855757828572,
+            "pae_pct": 24.958146433888743
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 7.16949999332428,
+        "failed_points": 0,
+        "pae_gap_pp": 0.5140713129868146,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.1760098248731981,
+            "gamma_real": 0.12869362476236607,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 5.89952516443099,
+            "output_power_dbm": 18.89952516443099,
+            "pae_pct": 24.44407512090193
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 1.83,
+        "input_power_dbm": 13.0,
+        "supply_v": 4.25
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.9100000392645597,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.15347406389008916,
+            "gamma_real": 0.060002827069088924,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 5.966855757828572,
+            "output_power_dbm": 18.966855757828572,
+            "pae_pct": 24.958146433888743
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1038,
+        "elapsed_ms": 4.861541907303035,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.17051859845860076,
+            "gamma_real": 0.09678877722326314,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 6.7984872894287385,
+            "output_power_dbm": 19.79848728942874,
+            "pae_pct": 26.329950985432358
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 5.5989999091252685,
+        "failed_points": 0,
+        "pae_gap_pp": 0.49180877786983856,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.22429356426856456,
+            "gamma_real": 0.15963121450718176,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 6.733842438839016,
+            "output_power_dbm": 19.733842438839016,
+            "pae_pct": 25.83814220756252
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 1.83,
+        "input_power_dbm": 13.0,
+        "supply_v": 4.9
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.77724994905293,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 1.83,
+            "gamma_imag": -0.17051859845860076,
+            "gamma_real": 0.09678877722326314,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 6.7984872894287385,
+            "output_power_dbm": 19.79848728942874,
+            "pae_pct": 26.329950985432358
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 4.841540940105915,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 8.606374962255359,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 2.4499999999999997,
+        "input_power_dbm": 7.0,
+        "supply_v": 3.1
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.908166963607073,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 4.979124991223216,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 16.891833976842463,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 2.4499999999999997,
+        "input_power_dbm": 7.0,
+        "supply_v": 4.25
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.987916930578649,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1983,
+        "elapsed_ms": 4.924332955852151,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.07054460402584312,
+            "gamma_real": 0.3421820749207649,
+            "input_power_dbm": 7.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 10.193516377241945,
+            "output_power_dbm": 17.193516377241945,
+            "pae_pct": 23.579434127913235
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 11.340250028297305,
+        "failed_points": 0,
+        "pae_gap_pp": 0.35305431376445284,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.010892497163816938,
+            "gamma_real": 0.3065738298038292,
+            "input_power_dbm": 7.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 10.134307071056462,
+            "output_power_dbm": 17.134307071056462,
+            "pae_pct": 23.226379814148782
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.4499999999999997,
+        "input_power_dbm": 7.0,
+        "supply_v": 4.9
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.9197080293670297,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.07054460402584312,
+            "gamma_real": 0.3421820749207649,
+            "input_power_dbm": 7.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 10.193516377241945,
+            "output_power_dbm": 17.193516377241945,
+            "pae_pct": 23.579434127913235
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 5.337791051715612,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 6.998000084422529,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 2.4499999999999997,
+        "input_power_dbm": 9.999999999999998,
+        "supply_v": 3.1
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.1524590449407697,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1714,
+        "elapsed_ms": 5.0810829270631075,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.04394239540325358,
+            "gamma_real": 0.16719509388918863,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 7.91558171534937,
+            "output_power_dbm": 17.91558171534937,
+            "pae_pct": 25.719692794724143
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 21.196792018599808,
+        "failed_points": 0,
+        "pae_gap_pp": 0.6283024179411001,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": -0.052995276089892907,
+            "gamma_real": 0.2161695337756131,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 7.825709738673767,
+            "output_power_dbm": 17.825709738673766,
+            "pae_pct": 25.091390376783043
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.4499999999999997,
+        "input_power_dbm": 9.999999999999998,
+        "supply_v": 4.25
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.342582960613072,
+        "failed_points": 0,
+        "pae_gap_pp": 0.002212863266084497,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.04839817657051424,
+            "gamma_real": 0.20155252331892806,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 7.915268430093127,
+            "output_power_dbm": 17.915268430093125,
+            "pae_pct": 25.717479931458058
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1410,
+        "elapsed_ms": 5.044791963882744,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.0763178142344964,
+            "gamma_real": 0.22568878680444515,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 8.739621252403618,
+            "output_power_dbm": 18.739621252403616,
+            "pae_pct": 26.40321505821704
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 9.967165999114513,
+        "failed_points": 0,
+        "pae_gap_pp": 0.1405939806705767,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.01245545136649026,
+            "gamma_real": 0.2571504007352247,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 8.719540470204768,
+            "output_power_dbm": 18.719540470204766,
+            "pae_pct": 26.262621077546463
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.4499999999999997,
+        "input_power_dbm": 9.999999999999998,
+        "supply_v": 4.9
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.1561250798404217,
+        "failed_points": 0,
+        "pae_gap_pp": 0.004578146285670215,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.04617229774329606,
+            "gamma_real": 0.24573047368664747,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 8.738968824491595,
+            "output_power_dbm": 18.738968824491593,
+            "pae_pct": 26.39863691193137
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1879,
+        "elapsed_ms": 5.474083009175956,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.026782817269702046,
+            "gamma_real": -0.07378325195718093,
+            "input_power_dbm": 13.0,
+            "supply_v": 3.1
+          },
+          "simulation": {
+            "gain_db": 4.496244011304292,
+            "output_power_dbm": 17.49624401130429,
+            "pae_pct": 21.990271337727037
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 6.9659169530496,
+        "failed_points": 0,
+        "pae_gap_pp": 0.2047331821738041,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.07486837723703639,
+            "gamma_real": -0.1125432962661041,
+            "input_power_dbm": 13.0,
+            "supply_v": 3.1
+          },
+          "simulation": {
+            "gain_db": 4.470090643402386,
+            "output_power_dbm": 17.470090643402386,
+            "pae_pct": 21.785538155553233
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.4499999999999997,
+        "input_power_dbm": 13.0,
+        "supply_v": 3.1
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.1395000405609608,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.026782817269702046,
+            "gamma_real": -0.07378325195718093,
+            "input_power_dbm": 13.0,
+            "supply_v": 3.1
+          },
+          "simulation": {
+            "gain_db": 4.496244011304292,
+            "output_power_dbm": 17.49624401130429,
+            "pae_pct": 21.990271337727037
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1194,
+        "elapsed_ms": 5.279375007376075,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.043861218474533774,
+            "gamma_real": 0.049081407314416334,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 6.327118197879532,
+            "output_power_dbm": 19.327118197879532,
+            "pae_pct": 26.29853936835026
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 13.878250028938055,
+        "failed_points": 0,
+        "pae_gap_pp": 0.36413762955325524,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.046859944060660366,
+            "gamma_real": 0.10551754459979476,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 6.280746746022675,
+            "output_power_dbm": 19.280746746022675,
+            "pae_pct": 25.934401738797003
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.4499999999999997,
+        "input_power_dbm": 13.0,
+        "supply_v": 4.25
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.1782080186530948,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.043861218474533774,
+            "gamma_real": 0.049081407314416334,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 6.327118197879532,
+            "output_power_dbm": 19.327118197879532,
+            "pae_pct": 26.29853936835026
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 886,
+        "elapsed_ms": 5.027040955610573,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.046859944060660366,
+            "gamma_real": 0.10551754459979476,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 7.1628868480943595,
+            "output_power_dbm": 20.16288684809436,
+            "pae_pct": 27.623518706311575
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 8.905958966352046,
+        "failed_points": 0,
+        "pae_gap_pp": 0.15483191445686018,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": -0.006125787082520611,
+            "gamma_real": 0.10854928943255945,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 7.143177841642412,
+            "output_power_dbm": 20.143177841642412,
+            "pae_pct": 27.468686791854715
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.4499999999999997,
+        "input_power_dbm": 13.0,
+        "supply_v": 4.9
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.1519999029114842,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.4499999999999997,
+            "gamma_imag": 0.046859944060660366,
+            "gamma_real": 0.10551754459979476,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 7.1628868480943595,
+            "output_power_dbm": 20.16288684809436,
+            "pae_pct": 27.623518706311575
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 5.138291046023369,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 5.845500039868057,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 2.77,
+        "input_power_dbm": 7.0,
+        "supply_v": 3.1
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.9857499757781625,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 4.999292083084583,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 10.724208084866405,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 2.77,
+        "input_power_dbm": 7.0,
+        "supply_v": 4.25
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.06608306709677,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 5.163041991181672,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 7.973834057338536,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 2.77,
+        "input_power_dbm": 7.0,
+        "supply_v": 4.9
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.9437909834086895,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2049,
+        "elapsed_ms": 4.978624987415969,
+        "failed_points": 0,
+        "selected": null,
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 4.657500074245036,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      },
+      "operating_point": {
+        "frequency_ghz": 2.77,
+        "input_power_dbm": 9.999999999999998,
+        "supply_v": 3.1
+      },
+      "surrogate": {
+        "backend_calls": 0,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.931750030256808,
+        "failed_points": 0,
+        "pae_gap_pp": null,
+        "selected": null,
+        "simulator_points": 0
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1869,
+        "elapsed_ms": 5.256291013211012,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.18359767957021364,
+            "gamma_real": 0.19930341825260528,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 7.5196395419763835,
+            "output_power_dbm": 17.51963954197638,
+            "pae_pct": 24.35969733874112
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 9.660665993578732,
+        "failed_points": 0,
+        "pae_gap_pp": 0.5106883110789084,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.24580976119044037,
+            "gamma_real": 0.14592393424669903,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 7.444055801723566,
+            "output_power_dbm": 17.444055801723565,
+            "pae_pct": 23.849009027662213
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.77,
+        "input_power_dbm": 9.999999999999998,
+        "supply_v": 4.25
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.793917083181441,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.18359767957021364,
+            "gamma_real": 0.19930341825260528,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 7.5196395419763835,
+            "output_power_dbm": 17.51963954197638,
+            "pae_pct": 24.35969733874112
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1582,
+        "elapsed_ms": 5.010917084291577,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.19511544305814912,
+            "gamma_real": 0.23313257395084389,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 8.33793643810886,
+            "output_power_dbm": 18.33793643810886,
+            "pae_pct": 25.051937761107265
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 6.829999969340861,
+        "failed_points": 0,
+        "pae_gap_pp": 1.1270604741405705,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.2596280461942021,
+            "gamma_real": 0.13655715004283972,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 8.167914975145278,
+            "output_power_dbm": 18.167914975145276,
+            "pae_pct": 23.924877286966694
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.77,
+        "input_power_dbm": 9.999999999999998,
+        "supply_v": 4.9
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.124625072814524,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0007584791869845731,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.1562386403820317,
+            "gamma_real": 0.2503191188812885,
+            "input_power_dbm": 9.999999999999998,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 8.337824227874771,
+            "output_power_dbm": 18.33782422787477,
+            "pae_pct": 25.05117928192028
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 2000,
+        "elapsed_ms": 4.9009999493137,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.1164706802858946,
+            "gamma_real": -0.05835588232779706,
+            "input_power_dbm": 13.0,
+            "supply_v": 3.1
+          },
+          "simulation": {
+            "gain_db": 4.142320930143033,
+            "output_power_dbm": 17.142320930143033,
+            "pae_pct": 20.471139860814823
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 4.7192079946398735,
+        "failed_points": 0,
+        "pae_gap_pp": 0.02403299336030429,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.12644450479182712,
+            "gamma_real": -0.05229979329401267,
+            "input_power_dbm": 13.0,
+            "supply_v": 3.1
+          },
+          "simulation": {
+            "gain_db": 4.139185554221999,
+            "output_power_dbm": 17.139185554222,
+            "pae_pct": 20.44710686745452
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.77,
+        "input_power_dbm": 13.0,
+        "supply_v": 3.1
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 3.005750011652708,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0006118402583368265,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.09069702224125757,
+            "gamma_real": -0.06126794520312644,
+            "input_power_dbm": 13.0,
+            "supply_v": 3.1
+          },
+          "simulation": {
+            "gain_db": 4.142241136731748,
+            "output_power_dbm": 17.142241136731748,
+            "pae_pct": 20.470528020556486
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1332,
+        "elapsed_ms": 4.706250037997961,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.12325892852860466,
+            "gamma_real": 0.07693106510170628,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 5.96598024789985,
+            "output_power_dbm": 18.96598024789985,
+            "pae_pct": 24.951410614891333
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 7.814417011104524,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.12325892852860466,
+            "gamma_real": 0.07693106510170628,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 5.96598024789985,
+            "output_power_dbm": 18.96598024789985,
+            "pae_pct": 24.951410614891333
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.77,
+        "input_power_dbm": 13.0,
+        "supply_v": 4.25
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.9512919718399644,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.12325892852860466,
+            "gamma_real": 0.07693106510170628,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.25
+          },
+          "simulation": {
+            "gain_db": 5.96598024789985,
+            "output_power_dbm": 18.96598024789985,
+            "pae_pct": 24.951410614891333
+          }
+        },
+        "simulator_points": 1
+      }
+    },
+    {
+      "direct": {
+        "backend_calls": 1,
+        "constraint_violations": 1028,
+        "elapsed_ms": 5.801499937660992,
+        "failed_points": 0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.13931317395747672,
+            "gamma_real": 0.10352983097585494,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 6.797785007967235,
+            "output_power_dbm": 19.797785007967235,
+            "pae_pct": 26.32456870076595
+          }
+        },
+        "simulator_points": 2049
+      },
+      "interpolation": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 6.234167027287185,
+        "failed_points": 0,
+        "pae_gap_pp": 0.16905445264106334,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.12325892852860466,
+            "gamma_real": 0.07693106510170628,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 6.775668751749816,
+            "output_power_dbm": 19.775668751749816,
+            "pae_pct": 26.155514248124888
+          }
+        },
+        "simulator_points": 1
+      },
+      "operating_point": {
+        "frequency_ghz": 2.77,
+        "input_power_dbm": 13.0,
+        "supply_v": 4.9
+      },
+      "surrogate": {
+        "backend_calls": 1,
+        "constraint_violations": 0,
+        "elapsed_ms": 2.930374932475388,
+        "failed_points": 0,
+        "pae_gap_pp": 0.0,
+        "selected": {
+          "point": {
+            "frequency_ghz": 2.77,
+            "gamma_imag": 0.13931317395747672,
+            "gamma_real": 0.10352983097585494,
+            "input_power_dbm": 13.0,
+            "supply_v": 4.9
+          },
+          "simulation": {
+            "gain_db": 6.797785007967235,
+            "output_power_dbm": 19.797785007967235,
+            "pae_pct": 26.32456870076595
+          }
+        },
+        "simulator_points": 1
+      }
+    }
+  ],
+  "dataset_id": "beff37e0dd7a7e75b787d78cb7f4c75c0f38b57f107a645d3aad4d804ac3d3b5",
+  "environment": {
+    "architecture": "arm64",
+    "os": "Darwin",
+    "torch_threads": 1
+  },
+  "model_sha256": "9692219c5d24a514f489ad69c34211b642a6ff1ab9b0a732a734d68d7c7b7152",
+  "off_grid_accuracy": {
+    "attempted_points": 4096,
+    "converged_points": 4096,
+    "interpolation": {
+      "mae": {
+        "gain_db": 0.42875277955291957,
+        "output_power_dbm": 0.4287527795529197,
+        "pae_pct": 0.6353599568708576
+      },
+      "p95_absolute_error": {
+        "gain_db": 1.3242171166808743,
+        "output_power_dbm": 1.3242171166808743,
+        "pae_pct": 2.28760379067788
+      }
+    },
+    "surrogate": {
+      "interval_coverage": {
+        "gain_db": 0.96484375,
+        "output_power_dbm": 0.96484375,
+        "pae_pct": 0.975341796875
+      },
+      "mae": {
+        "gain_db": 0.03492609019580977,
+        "output_power_dbm": 0.03492609019580984,
+        "pae_pct": 0.048976749406779964
+      },
+      "p95_absolute_error": {
+        "gain_db": 0.10907217705975852,
+        "output_power_dbm": 0.10907217705975869,
+        "pae_pct": 0.15668225586392026
+      }
+    }
+  },
+  "protocol": {
+    "case_count": 27,
+    "interpolation_neighbors": 8,
+    "load_pool_seed": 42,
+    "load_pool_size": 2049,
+    "maximum_candidate_verifications": 1,
+    "min_gain_db": null,
+    "min_output_power_dbm": 17.0,
+    "objective": "pae_pct",
+    "off_grid_seed": 11
+  },
+  "provenance": {
+    "backend": "behavioral-class-ab",
+    "device_model": "generic-single-stage",
+    "reference_plane": "50-ohm input and device output load",
+    "version": 1,
+    "waveform_samples_per_cycle": 128
+  },
+  "search_summary": {
+    "direct": {
+      "backend_calls": 27,
+      "constraint_violations": 47244,
+      "failed_points": 0,
+      "max_pae_gap_pp": null,
+      "mean_pae_gap_pp": null,
+      "median_case_ms": 5.044791963882744,
+      "median_verified_case_ms": 5.018979019951075,
+      "missed_reference_feasible_cases": 0,
+      "p95_verified_case_ms": 5.584219004958868,
+      "simulator_points": 55323,
+      "verified_cases": 16
+    },
+    "interpolation": {
+      "backend_calls": 16,
+      "constraint_violations": 0,
+      "failed_points": 0,
+      "max_pae_gap_pp": 1.1270604741405705,
+      "mean_pae_gap_pp": 0.3276025742168551,
+      "median_case_ms": 7.470165961422026,
+      "median_verified_case_ms": 7.491958502214402,
+      "missed_reference_feasible_cases": 0,
+      "p95_verified_case_ms": 15.707885526353493,
+      "simulator_points": 16,
+      "verified_cases": 16
+    },
+    "surrogate": {
+      "backend_calls": 16,
+      "constraint_violations": 0,
+      "failed_points": 0,
+      "max_pae_gap_pp": 0.004578146285670215,
+      "mean_pae_gap_pp": 0.000510083062317257,
+      "median_case_ms": 3.06608306709677,
+      "median_verified_case_ms": 3.058978996705264,
+      "missed_reference_feasible_cases": 0,
+      "p95_verified_case_ms": 3.4512497077230364,
+      "simulator_points": 16,
+      "verified_cases": 16
+    }
+  },
+  "training": {
+    "best_epochs": [
+      172,
+      144,
+      189,
+      167
+    ],
+    "epoch_limit": 190,
+    "interval_nominal_coverage": 0.9,
+    "members": 4,
+    "seed": 23,
+    "torch_version": "2.15.0"
+  }
+}

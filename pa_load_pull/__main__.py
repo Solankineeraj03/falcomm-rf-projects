@@ -2,28 +2,43 @@
 
 import argparse
 import json
+from hashlib import file_digest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
+import torch
 
+from .benchmark import benchmark, default_cases
 from .dataset import generate, load
+from .ngspice_pa import NgspicePA
 from .search import recommendation, verify
 from .simulators import BehavioralPA, KeysightADS, atomic_json
 from .surrogate import Surrogate, train
 from .sweep import Sweep
 
 WORK = Path("work/pa")
+RESULTS = Path(__file__).parent / "results"
+IHP_SWEEP = Path(__file__).with_name("ihp.example.json")
 
 
-def simulator(args):
+def simulator(args, cache=None):
     if args.ads_config:
-        return KeysightADS(args.ads_config, args.cache / "ads", args.ads_workers)
+        return KeysightADS(args.ads_config, cache or args.cache / "ads", args.ads_workers)
+    if args.ngspice_models:
+        return NgspicePA(args.ngspice_executable, args.ngspice_models, args.ngspice_workers)
     return BehavioralPA()
 
 
 def dataset_options(parser):
-    parser.add_argument("--ads-config", type=Path, help="Use a licensed ADS installation")
+    backends = parser.add_mutually_exclusive_group()
+    backends.add_argument("--ads-config", type=Path, help="Use a licensed ADS installation")
+    backends.add_argument(
+        "--ngspice-models", type=Path, help="Use the pinned IHP HBT model directory"
+    )
     parser.add_argument("--ads-workers", type=int, default=1)
+    parser.add_argument("--ngspice-executable", default="ngspice")
+    parser.add_argument("--ngspice-workers", type=int, default=1)
     parser.add_argument("--cache", type=Path, default=WORK / "checkpoints")
 
 
@@ -56,6 +71,44 @@ def parity_plot(dataset: Path, model: Surrogate, output: Path) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=180)
     plt.close(fig)
+
+
+def run_benchmark(args) -> None:
+    model = Surrogate.read(args.model)
+    circuit_sim = args.ads_config is not None or args.ngspice_models is not None
+    cases = (
+        [tuple(map(float, row)) for row in json.loads(args.cases.read_text(encoding="utf-8"))]
+        if args.cases
+        else default_cases(model.metadata["domain"], compact=circuit_sim)
+    )
+    if not 1 <= args.threads <= 32:
+        raise ValueError("Use 1–32 CPU threads")
+    torch.set_num_threads(args.threads)
+    # Each method gets an empty ADS cache so a reference solve cannot speed up verification.
+    args.cache.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="benchmark-", dir=args.cache) as cold_cache:
+        report = benchmark(
+            model,
+            args.dataset,
+            lambda method: simulator(args, Path(cold_cache) / method),
+            cases,
+            off_grid_power=args.off_grid_power
+            if args.off_grid_power is not None
+            else (4 if circuit_sim else 12),
+            pool_power=args.pool_power
+            if args.pool_power is not None
+            else (5 if circuit_sim else 11),
+            budget=args.verification_budget,
+            min_output_power_dbm=args.min_output_power_dbm,
+            min_gain_db=args.min_gain_db,
+        )
+    with args.model.open("rb") as model_file:
+        report["model_sha256"] = file_digest(model_file, "sha256").hexdigest()
+    atomic_json(args.output, report)
+    print(
+        json.dumps({key: report[key] for key in ("off_grid_accuracy", "search_summary")}, indent=2)
+    )
+    print(f"Saved benchmark to {args.output}")
 
 
 def main() -> None:
@@ -95,11 +148,31 @@ def main() -> None:
     )
     search.add_argument("--beta", type=float, default=1.5)
     search.add_argument("--count", type=int, default=8)
+
+    bench = commands.add_parser(
+        "benchmark", help="Compare off-grid accuracy and simulator-verified load selection"
+    )
+    dataset_options(bench)
+    bench.add_argument("--dataset", type=Path, default=RESULTS / "behavioral_load_pull.h5")
+    bench.add_argument("--model", type=Path, default=RESULTS / "behavioral_surrogate.pt")
+    bench.add_argument("--output", type=Path, default=WORK / "benchmark.json")
+    bench.add_argument(
+        "--cases", type=Path, help="JSON rows of [frequency GHz, drive dBm, supply V]"
+    )
+    bench.add_argument("--off-grid-power", type=int, help="Log2 of accuracy sample count")
+    bench.add_argument(
+        "--pool-power", type=int, help="Log2 of Sobol load count, plus a match at Γ=0"
+    )
+    bench.add_argument("--verification-budget", type=int, default=1)
+    bench.add_argument("--min-output-power-dbm", type=float, default=17.0)
+    bench.add_argument("--min-gain-db", type=float)
+    bench.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
 
     if args.command == "generate":
+        spec = args.spec or (IHP_SWEEP if args.ngspice_models else None)
         metadata = generate(
-            args.dataset, Sweep.read(args.spec), simulator(args), args.cache, args.chunk_size
+            args.dataset, Sweep.read(spec), simulator(args), args.cache, args.chunk_size
         )
         print(json.dumps(metadata, indent=2))
         if metadata["converged_rows"] != metadata["rows"]:
@@ -127,6 +200,8 @@ def main() -> None:
                 indent=2,
             )
         )
+    elif args.command == "benchmark":
+        run_benchmark(args)
     else:
         model = Surrogate.read(args.model)
         candidates = recommendation(
